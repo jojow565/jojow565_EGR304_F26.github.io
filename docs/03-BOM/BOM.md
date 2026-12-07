@@ -10,17 +10,19 @@ tags:
 
 **EGR 304 | Team 203 | Joseph White**
 
-**Status: Updated — November 25, 2026**
+**Status: Final — December 7, 2026**
 
 ## Overview
 
-This bill of materials (BOM) documents the components used in the manufactured microphone detection subsystem.
+This bill of materials (BOM) documents the components used in the final manufactured and assembled microphone detection subsystem.
 
 The subsystem uses a two-wire electret condenser microphone, a Microchip MCP6004-I/P operational amplifier for analog signal conditioning, a PIC18F57Q43 Curiosity Nano development board, and an STMicroelectronics L7805ABV voltage regulator.
 
 Power is supplied by an external model 0930 AC/DC wall adapter rated at 9 V DC and 3 A.
 
 Component quantities represent the requirements for one subsystem assembly. Additional components identified for replacement and prototyping are listed separately in the purchasing section.
+
+The final component selections support sound detection, analog signal conditioning, microcontroller processing, and UART communication with the team's speaker subsystem.
 
 ## Bill of Materials
 
@@ -53,9 +55,11 @@ Component quantities represent the requirements for one subsystem assembly. Addi
 | External AC/DC wall adapter, 9 V / 3 A | 1 | External | Model 0930, unbranded | N/A | Owned |
 | Custom printed circuit board | 1 | PCB | FR-4, two-layer PCB | N/A | Manufactured |
 
-**Note:** N/A indicates that the component was already available or is implemented directly on the PCB. It does not indicate that the component has no monetary value.
+**Note:** N/A indicates that a component was already available or is implemented directly on the PCB. It does not indicate that the component has no monetary value.
 
-Capacitor values listed in this BOM represent the specified schematic values.
+The capacitor values installed on the final assembled PCB match the values specified in the final electrical schematic.
+
+The listed component quantities represent one microphone subsystem assembly.
 
 ---
 
@@ -82,6 +86,8 @@ The microphone was already available and was selected instead of the original ME
 
 The implemented microphone circuit does not require a separate 3.3 V regulator.
 
+The microphone provides the sound-detection capability required by the team's interactive cat-toy project.
+
 ### Operational Amplifier
 
 | Characteristic | Specification |
@@ -96,6 +102,10 @@ The implemented microphone circuit does not require a separate 3.3 V regulator.
 | Input/output | Rail-to-rail |
 
 The MCP6004 amplifies the microphone signal before it reaches the low-pass filter and microcontroller ADC.
+
+The operational amplifier is used with a 1 kΩ input resistor and a 100 kΩ feedback resistor, providing a nominal inverting-stage voltage gain of -100.
+
+The amplified signal passes through the low-pass filter formed by R9 and C5 before reaching RA0 on the microcontroller.
 
 [Microchip MCP6004 Product Information](https://www.microchip.com/en-us/product/MCP6004)
 
@@ -112,7 +122,7 @@ The MCP6004 amplifies the microphone signal before it reaches the low-pass filte
 | Output voltage | 5 V DC |
 | Rated output current | Up to 1.5 A, subject to thermal limitations |
 
-The L7805ABV provides the regulated 5 V supply used by the microphone bias circuit, operational amplifier, microcontroller, and indicator LEDs.
+The L7805ABV provides the nominal regulated 5 V supply for the microphone bias circuit, operational amplifier, microcontroller, and indicator LEDs.
 
 [STMicroelectronics L78 Series Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf)
 
@@ -152,6 +162,12 @@ The adapter's 3 A rating represents its available output current, not the actual
 | Communication | UART |
 | Programming | USB onboard debugger |
 
+The microcontroller processes the conditioned microphone signal and calculates a sound level between 1 and 100.
+
+The calculated sound level is transmitted to the speaker subsystem using UART1.
+
+UART3 provides serial debugging through PuTTY.
+
 [Microchip PIC18F57Q43 Product Information](https://www.microchip.com/en-us/product/PIC18F57Q43)
 
 ### Microcontroller Pin Assignments
@@ -160,18 +176,25 @@ The adapter's 3 A rating represents its available output current, not the actual
 |---|---|---|
 | RA0_ADC | RA0 | Analog microphone input |
 | DAC_OUT | RA2 | Analog DAC output |
-| INT_OUT | RA1 | Digital output |
-| UART_TX | RC6 | Team UART transmit |
-| UART_RX | RC7 | Team UART receive |
+| INT_OUT | RA1 | Additional digital output |
+| UART_TX | RC6 | UART1 team transmit |
+| UART_RX | RC7 | UART1 team receive |
 | BTN | RD1 | PCB pushbutton input |
 | LED | RD2 | PCB red LED output |
 | NANO_BUTTON | RB4 | Nano pushbutton |
+| UART2_RX | RB7 | Additional configured UART receive |
 | NANO_LED | RF3 | Nano yellow LED |
 | UART3_TX | RF0 | PuTTY serial transmit |
 | UART3_RX | RF1 | PuTTY serial receive |
 | GND | GND | Common ground |
 
 The microcontroller configuration supports microphone signal acquisition, analog output, serial communication, and independent operation of the PCB and Nano pushbuttons and LEDs.
+
+UART2 is configured in MCC but is not required for the final microphone-to-speaker communication.
+
+The complete MCC configuration is documented on the Component Selection page.
+
+[Component Selection](../02-Component-Selection/Component-Selection.md)
 
 ### Potentiometer
 
@@ -206,6 +229,25 @@ KiCad footprint:
 
 `Fuse:Fuseholder_Clip-5x20mm_Bel_FC-203-22_Lateral_P17.80x5.00mm_D1.17mm_Horizontal`
 
+### Team Interface Connector
+
+Connector J3 is an eight-pin, 2.54 mm header that provides access to the microphone subsystem's analog signals, digital signals, UART communication, and common ground.
+
+| J3 Pin | Signal | PIC Connection | Function |
+|---|---|---|---|
+| 1 | DAC_OUT | RA2 | Analog DAC output |
+| 2 | RA0_ADC | RA0 | Conditioned microphone signal |
+| 3 | UART_TX | RC6 | UART1 transmit |
+| 4 | UART_RX | RC7 | UART1 receive |
+| 5 | INT_OUT | RA1 | Additional digital output |
+| 6 | BTN | RD1 | PCB pushbutton signal |
+| 7 | LED | RD2 | PCB red LED signal |
+| 8 | GND | Common ground | Ground reference |
+
+The final team communication uses J3 pin 3 for UART transmission and J3 pin 8 for the common ground connection.
+
+The remaining connector pins provide access to the other signals implemented in the electrical schematic.
+
 ---
 
 ## PCB Specifications
@@ -221,6 +263,10 @@ KiCad footprint:
 | Assembly method | Manual soldering |
 
 The custom PCB contains the microphone signal-conditioning circuit, power regulation circuit, microcontroller connections, debug components, test points, and eight-pin team connector.
+
+The PCB was manufactured and manually populated with the components documented in this bill of materials.
+
+The assembled PCB was programmed and tested before final team integration.
 
 [PCB Design](../06-PCB-Design/pcb-design.md)
 
@@ -256,6 +302,10 @@ Prices were recorded from DigiKey listings on October 30, 2026.
 
 This amount represents the original component purchase requirement, not the total replacement value of the assembled subsystem.
 
+Most components were already available, reducing the number of additional components required for the project.
+
+The complete replacement cost of the subsystem was not calculated because purchase prices were unavailable for several existing components.
+
 ---
 
 ## Hardware Verification
@@ -264,29 +314,66 @@ The microphone subsystem PCB was manufactured, assembled, programmed, and tested
 
 Hardware verification included the microphone signal-conditioning circuit and microcontroller functionality.
 
-The verification firmware supports:
+The final firmware supports:
 
 - Microphone ADC acquisition on RA0.
 - Conversion of 12-bit ADC data to an 8-bit DAC value.
 - Analog DAC output on RA2.
-- UART communication.
-- PuTTY serial debugging.
-- PCB pushbutton and LED operation.
-- Nano pushbutton and LED operation.
+- Collection of 2,000 ADC samples.
+- Calculation of minimum and maximum ADC values.
+- Calculation of peak-to-peak signal amplitude.
+- Conversion of signal amplitude into a sound level between 1 and 100.
+- UART1 communication with the speaker subsystem.
+- UART3 serial debugging through PuTTY.
+- PCB pushbutton and red LED operation.
+- Nano pushbutton and yellow LED operation.
 
 Individual subsystem hardware verification was demonstrated to the instructor on November 25, 2026.
 
+### Final Team Integration
+
+The microphone subsystem was successfully connected to Stellan's speaker subsystem during final team integration.
+
+The microphone subsystem transmits the calculated sound level using UART1.
+
+The UART communication settings are:
+
+| Parameter | Configuration |
+|---|---|
+| Peripheral | UART1 |
+| Baud rate | 9600 |
+| Data bits | 8 |
+| Parity | None |
+| Stop bits | 1 |
+| Transmit pin | RC6 |
+| Receive pin | RC7 |
+| Connector | J3 |
+| Transmit connection | J3 pin 3 |
+| Ground connection | J3 pin 8 |
+
+The speaker subsystem successfully received the sound-level information transmitted by the microphone subsystem.
+
+The final hardware and firmware supported the required microphone-to-speaker communication for the team's interactive cat-toy project.
+
 [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)
+
+---
 
 ## Design Status
 
 **Individual Hardware Verification Complete**
 
-The subsystem has progressed from component selection and preliminary design to PCB manufacturing, assembly, firmware development, and hardware verification.
+**Final Team Communication Complete**
 
-Final team communication and subsystem integration remain separate development activities.
+The subsystem progressed from component selection and preliminary design to PCB manufacturing, assembly, firmware development, hardware verification, and successful team integration.
+
+The final assembled PCB uses the capacitor values specified in the electrical schematic.
+
+The components documented in this bill of materials support the required sound detection, signal conditioning, power regulation, microcontroller processing, and team communication functions.
 
 The exact manufacturer and model of the existing electret microphone remain unidentified.
+
+The final bill of materials documents the implemented microphone subsystem rather than the original preliminary component selections.
 
 ---
 
