@@ -29,7 +29,7 @@
 
     
       
-        <title>Hardware v2 - EGR 304 Joseph White Data Sheet</title>
+        <title>Hardware V2.0 - EGR 304 Joseph White Data Sheet</title>
       
     
     
@@ -82,6 +82,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#hardware-v20-microphone-subsystem" class="md-skip">
+          Skip to content
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -113,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Hardware v2
+              Hardware V2.0
             
           </span>
         </div>
@@ -856,16 +861,363 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Hardware V2.0
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
   <span class="md-ellipsis">
-    Hardware v2
+    Hardware V2.0
   </span>
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-hardware-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Hardware Design
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-improve-dac-output-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Improve DAC Output Connectivity
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Improve DAC Output Connectivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-improve-power-regulation-efficiency" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Improve Power Regulation Efficiency
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Improve Power Regulation Efficiency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-improve-microphone-gain-and-bias-adjustment" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Improve Microphone Gain and Bias Adjustment
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Improve Microphone Gain and Bias Adjustment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-improve-analog-signal-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Improve Analog Signal Quality
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Improve Analog Signal Quality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-improve-pcb-layout-and-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Improve PCB Layout and Assembly
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Improve PCB Layout and Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-improve-schematic-and-pcb-design-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Improve Schematic and PCB Design Verification
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Improve Schematic and PCB Design Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-v20-improvement-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardware V2.0 Improvement Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposed-hardware-v20-verification-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Hardware V2.0 Verification Plan
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reflection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1000,6 +1352,331 @@
   
   
   
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#existing-hardware-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Hardware Design
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-improve-dac-output-connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Improve DAC Output Connectivity
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Improve DAC Output Connectivity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-improve-power-regulation-efficiency" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Improve Power Regulation Efficiency
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Improve Power Regulation Efficiency">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-improve-microphone-gain-and-bias-adjustment" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Improve Microphone Gain and Bias Adjustment
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Improve Microphone Gain and Bias Adjustment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-improve-analog-signal-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Improve Analog Signal Quality
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Improve Analog Signal Quality">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-improve-pcb-layout-and-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Improve PCB Layout and Assembly
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Improve PCB Layout and Assembly">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-improve-schematic-and-pcb-design-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Improve Schematic and PCB Design Verification
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Improve Schematic and PCB Design Verification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#existing-design_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Existing Design
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposed-improvement_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Improvement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-benefit_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Expected Benefit
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-v20-improvement-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardware V2.0 Improvement Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposed-hardware-v20-verification-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposed Hardware V2.0 Verification Plan
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reflection
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1022,7 +1699,406 @@
   
 
 
-  <h1>Hardware v2</h1>
+<h1 id="hardware-v20-microphone-subsystem">Hardware V2.0 — Microphone Subsystem</h1>
+<p><strong>EGR 304 | Team 203 | Joseph White</strong></p>
+<p><strong>Updated: December 7, 2026</strong></p>
+<h2 id="overview">Overview</h2>
+<p>The first version of the microphone subsystem successfully completed individual hardware verification and final team integration for the automated cat-toy project.</p>
+<p>Although the manufactured PCB met the primary functional requirements, the design, assembly, and testing process identified several opportunities for improvement.</p>
+<p>If a second version of the microphone subsystem were developed, I would focus on improving power efficiency, microphone sensitivity, signal quality, connector functionality, and hardware troubleshooting.</p>
+<p>The following recommendations are based on the manufactured PCB, final electrical schematic, firmware development, and hardware testing.</p>
+<p>These improvements are proposed for Hardware V2.0 and have not been manufactured or tested.</p>
+<hr />
+<h2 id="existing-hardware-design">Existing Hardware Design</h2>
+<p>The following images show the first version of the microphone subsystem that was manufactured, assembled, and tested.</p>
+<p><img alt="Original Assembled Microphone PCB" src="../../06-PCB-Design/PCB_Assembled_Front.webp" /></p>
+<p><strong>Figure 1:</strong> Original assembled microphone subsystem PCB.</p>
+<p><img alt="Original Microphone Subsystem Schematic" src="../04-Schematic/EGR304_JW_Microphone_Subsystem.png" /></p>
+<p><strong>Figure 2:</strong> Electrical schematic used to manufacture the original microphone subsystem PCB.</p>
+<p>The proposed improvements reference components and connections shown in the original electrical schematic.</p>
+<hr />
+<h2 id="1-improve-dac-output-connectivity">1. Improve DAC Output Connectivity</h2>
+<h3 id="existing-design">Existing Design</h3>
+<p>The PIC18F57Q43 microcontroller is configured to provide an analog DAC output through RA2.</p>
+<p>The firmware converts the 12-bit ADC reading into an 8-bit DAC value and updates the DAC peripheral.</p>
+<p>However, the original electrical schematic does not connect RA2 to J3 pin 1, even though the connector pin is labeled DAC_OUT.</p>
+<p>This prevents the DAC signal from being accessed through the intended team connector.</p>
+<p>The missing connection did not prevent successful team integration because the final microphone subsystem communicates using UART1.</p>
+<h3 id="proposed-improvement">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would:</p>
+<ul>
+<li>Connect RA2 to the DAC_OUT net.</li>
+<li>Route the DAC_OUT net to J3 pin 1.</li>
+<li>Add a dedicated DAC output test point.</li>
+<li>Verify electrical continuity between RA2 and J3 pin 1.</li>
+<li>Update the schematic and PCB layout.</li>
+</ul>
+<h3 id="expected-benefit">Expected Benefit</h3>
+<p>This improvement would make the reconstructed analog microphone signal accessible through the team connector and simplify analog signal verification using an oscilloscope.</p>
+<p>It would also ensure that the connector labels accurately represent the physical electrical connections.</p>
+<hr />
+<h2 id="2-improve-power-regulation-efficiency">2. Improve Power Regulation Efficiency</h2>
+<h3 id="existing-design_1">Existing Design</h3>
+<p>The original microphone subsystem uses the STMicroelectronics L7805ABV linear voltage regulator to convert the external 9 V DC supply into a nominal 5 V supply.</p>
+<p>The linear regulator was selected because it provided a simple power regulation solution with a relatively small number of external components.</p>
+<p>However, the voltage difference between the input and output is dissipated as heat.</p>
+<p>The final power budget estimates a design current of approximately 194.375 mA, including a 25 percent design margin.</p>
+<p>The estimated regulator power dissipation is:</p>
+<div class="arithmatex">\[
+P_D=(V_{IN}-V_{OUT})I
+\]</div>
+<div class="arithmatex">\[
+P_D=(9-5)(0.194375)
+\]</div>
+<div class="arithmatex">\[
+P_D=0.7775\ W
+\]</div>
+<p>The ideal voltage conversion efficiency, excluding regulator quiescent current, is:</p>
+<div class="arithmatex">\[
+\eta=\frac{V_{OUT}}{V_{IN}}\times100
+\]</div>
+<div class="arithmatex">\[
+\eta=\frac{5}{9}\times100=55.6\%
+\]</div>
+<p>These values are calculated estimates rather than measured operating results.</p>
+<h3 id="proposed-improvement_1">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would evaluate replacing U1, the L7805ABV linear regulator, with a regulated 5 V switching buck converter.</p>
+<p>The replacement regulator would need to support the subsystem current requirements and maintain a stable output voltage.</p>
+<p>I would also evaluate:</p>
+<ul>
+<li>Input and output capacitor requirements.</li>
+<li>Switching frequency.</li>
+<li>Output voltage ripple.</li>
+<li>Thermal performance.</li>
+<li>Electrical noise affecting the microphone amplifier.</li>
+<li>PCB layout requirements.</li>
+</ul>
+<p>If switching noise negatively affected the microphone signal, additional filtering or a separate low-noise analog supply could be considered.</p>
+<h3 id="expected-benefit_1">Expected Benefit</h3>
+<p>A properly selected switching regulator could reduce power losses, decrease heat generation, and improve overall subsystem efficiency.</p>
+<p>This would be particularly beneficial if a future version of the automated cat-toy system were designed for battery operation.</p>
+<hr />
+<h2 id="3-improve-microphone-gain-and-bias-adjustment">3. Improve Microphone Gain and Bias Adjustment</h2>
+<h3 id="existing-design_2">Existing Design</h3>
+<p>The microphone signal-conditioning circuit uses the MCP6004-I/P operational amplifier.</p>
+<p>The original amplifier uses R5 and R8 to establish the nominal inverting amplifier gain.</p>
+<p>The resistor values are:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Resistance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R5</td>
+<td style="text-align: right;">1 kΩ</td>
+</tr>
+<tr>
+<td>R8</td>
+<td style="text-align: right;">100 kΩ</td>
+</tr>
+<tr>
+<td>RV1</td>
+<td style="text-align: right;">10 kΩ</td>
+</tr>
+</tbody>
+</table>
+<p>The nominal amplifier gain is calculated using:</p>
+<div class="arithmatex">\[
+A_v=-\frac{R_8}{R_5}
+\]</div>
+<div class="arithmatex">\[
+A_v=-\frac{100000}{1000}
+\]</div>
+<div class="arithmatex">\[
+A_v=-100
+\]</div>
+<p>The 10 kΩ potentiometer RV1 allows adjustment of the amplifier operating point.</p>
+<p>Although the original circuit successfully detected sound, the microphone response depends on the amplifier gain, DC bias, microphone characteristics, and surrounding noise.</p>
+<p>A fixed amplifier gain may not be suitable for every operating environment.</p>
+<h3 id="proposed-improvement_2">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would separate the microphone gain adjustment from the DC bias adjustment.</p>
+<p>The redesigned circuit would include:</p>
+<ul>
+<li>An adjustable amplifier gain.</li>
+<li>An independently adjustable or buffered reference voltage.</li>
+<li>Clearly labeled gain and bias adjustment controls.</li>
+<li>Test points for the microphone input and amplifier output.</li>
+<li>Component values selected using measured microphone signal levels.</li>
+</ul>
+<p>I would evaluate the amplifier output using an oscilloscope under quiet and loud conditions to determine an appropriate gain range.</p>
+<p>The amplifier would also be tested for clipping and saturation.</p>
+<h3 id="expected-benefit_2">Expected Benefit</h3>
+<p>Independent gain and bias adjustments would make the microphone subsystem easier to calibrate.</p>
+<p>The adjustable gain would allow the microphone to operate in different environments without requiring resistor replacement.</p>
+<p>Improved calibration could also allow the firmware to use more of the available ADC input range.</p>
+<hr />
+<h2 id="4-improve-analog-signal-quality">4. Improve Analog Signal Quality</h2>
+<h3 id="existing-design_3">Existing Design</h3>
+<p>The original microphone subsystem includes an RC low-pass filter using R9 and C5.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R9</td>
+<td style="text-align: right;">220 Ω</td>
+</tr>
+<tr>
+<td>C5</td>
+<td style="text-align: right;">0.22 µF</td>
+</tr>
+</tbody>
+</table>
+<p>The theoretical cutoff frequency is:</p>
+<div class="arithmatex">\[
+f_c=\frac{1}{2\pi RC}
+\]</div>
+<div class="arithmatex">\[
+f_c=\frac{1}{2\pi(220)(0.22\times10^{-6})}
+\]</div>
+<div class="arithmatex">\[
+f_c\approx3288\ Hz
+\]</div>
+<p>The filter reduces higher-frequency signal components before the microphone signal enters the microcontroller ADC.</p>
+<p>Because the automated cat-toy system also contains a speaker and motor subsystem, electrical noise and unwanted acoustic feedback could affect microphone measurements.</p>
+<h3 id="proposed-improvement_3">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would evaluate the microphone signal quality while all team subsystems are operating.</p>
+<p>Potential improvements include:</p>
+<ul>
+<li>Additional power supply decoupling near the MCP6004.</li>
+<li>Shorter analog signal traces.</li>
+<li>Improved ground return paths.</li>
+<li>Greater separation between analog and digital signal routing.</li>
+<li>Improved filtering of the microphone power supply.</li>
+<li>Shielded microphone wiring where appropriate.</li>
+<li>Evaluation of a higher-order low-pass filter.</li>
+</ul>
+<p>The final filter design would be selected after measuring the actual microphone signal and identifying unwanted frequency components.</p>
+<h3 id="expected-benefit_3">Expected Benefit</h3>
+<p>These improvements could reduce unwanted electrical noise and improve the consistency of the calculated sound level.</p>
+<p>A cleaner microphone signal would also reduce the possibility of unintended system responses caused by electrical interference.</p>
+<hr />
+<h2 id="5-improve-pcb-layout-and-assembly">5. Improve PCB Layout and Assembly</h2>
+<h3 id="existing-design_4">Existing Design</h3>
+<p>The original microphone subsystem was manufactured using a two-layer FR-4 PCB and manually assembled using through-hole components.</p>
+<p>The PCB successfully supported the required hardware functions.</p>
+<p>However, the assembly and troubleshooting process demonstrated the importance of component identification, test-point accessibility, and clear electrical documentation.</p>
+<p><img alt="Original PCB Assembly Back" src="../../06-PCB-Design/PCB_Assembled_Back.webp" /></p>
+<p><strong>Figure 3:</strong> Back side of the original manually assembled microphone subsystem PCB.</p>
+<h3 id="proposed-improvement_4">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would review the PCB layout before generating new manufacturing files.</p>
+<p>The proposed layout improvements include:</p>
+<ul>
+<li>Larger and more accessible test points.</li>
+<li>Clearer component reference designators.</li>
+<li>Capacitor values printed on the silkscreen where space permits.</li>
+<li>Clear connector pin numbering.</li>
+<li>Improved component placement around the microphone amplifier.</li>
+<li>Improved voltage regulator thermal management.</li>
+<li>Additional mounting provisions where required.</li>
+<li>Improved separation between sensitive analog signals and digital communication traces.</li>
+</ul>
+<p>I would also review the component footprints against the physical components before manufacturing.</p>
+<h3 id="expected-benefit_4">Expected Benefit</h3>
+<p>These changes would simplify assembly, reduce the likelihood of incorrect component installation, and improve access during troubleshooting.</p>
+<p>Improved labeling would also make the PCB easier for another team member to assemble, test, and maintain.</p>
+<hr />
+<h2 id="6-improve-schematic-and-pcb-design-verification">6. Improve Schematic and PCB Design Verification</h2>
+<h3 id="existing-design_5">Existing Design</h3>
+<p>The final KiCad Design Rules Check reported:</p>
+<table>
+<thead>
+<tr>
+<th>Verification Parameter</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design Rule Violations</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Errors</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Unconnected Items</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Schematic Parity Warnings</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Ignored Tests</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>The original PCB was successfully manufactured and used during hardware verification and team integration.</p>
+<p>However, the schematic parity warnings and ignored tests should be reviewed before manufacturing another revision.</p>
+<h3 id="proposed-improvement_5">Proposed Improvement</h3>
+<p>For Hardware V2.0, I would:</p>
+<ul>
+<li>Review all schematic parity warnings.</li>
+<li>Review the reason each design check was ignored.</li>
+<li>Verify schematic and PCB net assignments.</li>
+<li>Confirm all intended connector connections.</li>
+<li>Perform a complete Electrical Rules Check.</li>
+<li>Perform a complete Design Rules Check.</li>
+<li>Inspect the generated Gerber and drill files.</li>
+<li>Repeat the JLCDFM manufacturing analysis.</li>
+</ul>
+<p>The goal would be to resolve all applicable errors and warnings before releasing the second hardware revision.</p>
+<h3 id="expected-benefit_5">Expected Benefit</h3>
+<p>A more complete verification process would reduce the possibility of manufacturing a PCB with unintended missing connections or documentation inconsistencies.</p>
+<p>This would also improve the reliability of future hardware revisions.</p>
+<hr />
+<h2 id="hardware-v20-improvement-summary">Hardware V2.0 Improvement Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Proposed Improvement</th>
+<th>Affected Components or Circuit</th>
+<th>Expected Benefit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Complete DAC output connection</td>
+<td>U2, RA2, J3 Pin 1</td>
+<td>Correct connector functionality</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Improve voltage regulation</td>
+<td>U1 and power supply circuit</td>
+<td>Reduced heat and improved efficiency</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Separate gain and bias adjustments</td>
+<td>U3, R5, R8, RV1</td>
+<td>Improved microphone calibration</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Improve analog signal filtering</td>
+<td>U3, R9, C5, power decoupling</td>
+<td>Reduced unwanted noise</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Improve PCB layout and labeling</td>
+<td>PCB, test points, connectors</td>
+<td>Easier assembly and troubleshooting</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Improve design verification</td>
+<td>KiCad schematic and PCB</td>
+<td>Reduced manufacturing and documentation errors</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="proposed-hardware-v20-verification-plan">Proposed Hardware V2.0 Verification Plan</h2>
+<p>If Hardware V2.0 were manufactured, I would perform the following verification tests before integrating it into the complete automated cat-toy system.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Verification Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power supply voltage</td>
+<td>Confirm a stable nominal 5 V output</td>
+</tr>
+<tr>
+<td>Power supply current</td>
+<td>Compare measured current against the power budget</td>
+</tr>
+<tr>
+<td>Regulator temperature</td>
+<td>Evaluate thermal performance</td>
+</tr>
+<tr>
+<td>Microphone bias voltage</td>
+<td>Confirm a suitable ADC operating point</td>
+</tr>
+<tr>
+<td>Amplifier gain</td>
+<td>Verify adjustable gain operation</td>
+</tr>
+<tr>
+<td>Amplifier clipping</td>
+<td>Confirm the signal remains within the usable ADC range</td>
+</tr>
+<tr>
+<td>Analog filtering</td>
+<td>Evaluate unwanted noise and frequency response</td>
+</tr>
+<tr>
+<td>DAC output</td>
+<td>Verify the signal at RA2 and J3 pin 1</td>
+</tr>
+<tr>
+<td>PCB pushbutton and LED</td>
+<td>Verify original hardware functionality</td>
+</tr>
+<tr>
+<td>UART1 communication</td>
+<td>Confirm transmission of numerical values from 1 to 100</td>
+</tr>
+<tr>
+<td>UART3 debugging</td>
+<td>Confirm independent PuTTY output</td>
+</tr>
+<tr>
+<td>Team integration</td>
+<td>Verify operation with the speaker and motor subsystems</td>
+</tr>
+</tbody>
+</table>
+<p>The results would be compared against the original hardware to determine whether the proposed changes improved subsystem performance.</p>
+<hr />
+<h2 id="reflection">Reflection</h2>
+<p>The development of the microphone subsystem demonstrated that designing a functional circuit involves more than selecting components and creating a PCB layout.</p>
+<p>The manufacturing, assembly, programming, and testing stages helped identify areas that were not immediately apparent during the preliminary design.</p>
+<p>One important lesson was the need to verify every intended electrical connection before manufacturing. A connector label alone does not guarantee that the corresponding signal is physically connected.</p>
+<p>Another important lesson was that microphone sensitivity depends on both the analog hardware and the firmware used to interpret the signal.</p>
+<p>The original design successfully met the primary team communication requirements. However, improving the amplifier adjustment, power regulation, and signal quality could make future versions more flexible and reliable.</p>
+<p>If I were to repeat this project, I would spend more time verifying the schematic connections, measuring the analog signal characteristics, and reviewing the PCB layout before submitting the manufacturing files.</p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>The original microphone subsystem successfully completed individual hardware verification and final team integration.</p>
+<p>Hardware V2.0 would retain the successful microphone signal-processing and UART communication functionality while addressing opportunities identified during development.</p>
+<p>The proposed improvements focus on completing the DAC output connection, improving power efficiency, providing more flexible microphone adjustment, reducing unwanted noise, simplifying assembly, and improving design verification.</p>
+<p>These changes would provide a stronger foundation for future development of the automated cat-toy system.</p>
+<p><strong>Status: Hardware V2.0 Recommendations Complete — Proposed Design Improvements Only.</strong></p>
+<hr />
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../../01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
+<li><a href="../../02-Component-Selection/Component-Selection/">Component Selection</a></li>
+<li><a href="../../03-BOM/BOM/">Bill of Materials</a></li>
+<li><a href="../../04-Schematic/schematic/">Electrical Schematic</a></li>
+<li><a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></li>
+<li><a href="../../06-PCB-Design/pcb-design/">PCB Design</a></li>
+<li><a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
+</ul>
 
 
 
@@ -1030,7 +2106,8 @@
 
 
 
-
+  
+  
 
 
 
