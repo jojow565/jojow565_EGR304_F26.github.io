@@ -368,7 +368,7 @@ RA0 and RA2 are configured as analog pins. All UART and remaining GPIO pins are 
 
 The following screenshot documents the final MCC pin configuration for the PIC18F57Q43 microphone subsystem.
 
-![MCC Pin Configuration](MCC_Pin_Configuration.png)
+![MCC Pin Configuration](Screenshot%202026-12-07%20091418.png)
 
 *Figure 1. Final MPLAB Code Configurator pin assignments for the microphone subsystem.*
 
