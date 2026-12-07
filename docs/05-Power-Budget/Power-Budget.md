@@ -9,15 +9,17 @@ tags:
 
 **EGR 304 | Team 203 | Joseph White**
 
-**Updated: November 25, 2026**
+**Status: Final — December 7, 2026**
 
 ## Overview
 
 The microphone subsystem uses a model 0930 AC/DC wall adapter providing 9 V DC at a rated output current of 3 A.
 
-An STMicroelectronics L7805ABV linear voltage regulator provides a regulated 5 V supply for the PIC18F57Q43 Curiosity Nano, MCP6004 operational amplifier, microphone bias circuit, reference voltage circuit, and indicator LEDs.
+An STMicroelectronics L7805ABV linear voltage regulator provides a nominal regulated 5 V supply for the PIC18F57Q43 Curiosity Nano, MCP6004 operational amplifier, microphone bias circuit, reference voltage circuit, and indicator LEDs.
 
-The following power budget accounts for the components included in the manufactured subsystem.
+The following power budget accounts for the components included in the final manufactured microphone subsystem.
+
+The power supply was selected to support microphone signal conditioning, microcontroller operation, digital signal processing, debugging components, and UART communication with the speaker subsystem.
 
 Current values are engineering estimates and conservative design allowances rather than measured operating currents.
 
@@ -37,6 +39,8 @@ Current values are engineering estimates and conservative design allowances rath
 | Pushbutton circuit | SW1, R3, R7 | 5 V | 0.5 mA |
 | Additional analog circuit allowance | — | 5 V | 2 mA |
 | **Total Estimated Load** | | | **155.5 mA** |
+
+The microcontroller current estimate includes a conservative allowance for development board operation, ADC sampling, DAC operation, digital processing, UART communication, and onboard debugging components.
 
 The current allowances for the indicator LEDs are conservative because their forward voltage reduces the actual current through their series resistors.
 
@@ -60,6 +64,8 @@ $$
 I=25\text{ mA}
 $$
 
+The reference voltage supports the DC biasing requirements of the microphone signal-conditioning circuit.
+
 ### Potentiometer Current
 
 The 10 kΩ potentiometer is connected between 5 V and ground.
@@ -72,6 +78,8 @@ $$
 I=0.5\text{ mA}
 $$
 
+The potentiometer allows adjustment of the amplifier operating point while contributing a relatively small current load.
+
 ### Microphone Bias Current
 
 The microphone receives bias current through the 2.2 kΩ resistor R6.
@@ -83,6 +91,26 @@ I=\frac{5}{2200}\approx2.3\text{ mA}
 $$
 
 The actual microphone current depends on the microphone's operating voltage and electrical characteristics.
+
+### Indicator LED Current
+
+The green power indicator LED uses a 1 kΩ series resistor.
+
+Ignoring the LED forward voltage provides a conservative current estimate:
+
+$$
+I_{D2}=\frac{5}{1000}=5\text{ mA}
+$$
+
+The red debugging LED uses a 330 Ω series resistor.
+
+$$
+I_{D3}=\frac{5}{330}\approx15.2\text{ mA}
+$$
+
+The actual LED currents are lower because of the LED forward voltage.
+
+The red LED is activated by the PCB pushbutton, but its maximum estimated current is included in the power budget.
 
 ---
 
@@ -125,6 +153,8 @@ $$
 P\approx0.972\text{ W}
 $$
 
+The estimated design current includes the additional safety margin and is used for evaluating the voltage regulator and external power supply.
+
 ---
 
 ## Section C — Voltage Regulator
@@ -143,6 +173,10 @@ The selected voltage regulator is the STMicroelectronics L7805ABV.
 | Estimated design load current | 194.375 mA |
 
 [STMicroelectronics L78 Series Datasheet](https://www.st.com/resource/en/datasheet/l78.pdf)
+
+The linear regulator was selected because the microphone subsystem requires a nominal 5 V supply and has a relatively low estimated current requirement.
+
+The regulator provides a simple power architecture for the analog microphone circuit and digital microcontroller components.
 
 ### Regulator Power Dissipation
 
@@ -181,6 +215,20 @@ These calculations exclude regulator quiescent current.
 
 The selected 9 V adapter reduces regulator heat dissipation compared with a 12 V supply.
 
+The approximate reduction in regulator power dissipation is:
+
+$$
+P_{reduction}=1.360625-0.7775
+$$
+
+$$
+P_{reduction}\approx0.583\text{ W}
+$$
+
+Using the 9 V supply reduces the calculated regulator heat dissipation by approximately 42.9% compared with a 12 V supply at the same output current.
+
+Although the regulator has sufficient nominal current capacity, its actual operating temperature depends on ambient temperature, PCB layout, airflow, and thermal resistance.
+
 ### Regulator Efficiency
 
 The approximate ideal efficiency of the linear regulator is:
@@ -199,7 +247,23 @@ $$
 \eta\approx55.6\%
 $$
 
-Actual efficiency will be slightly lower when regulator quiescent current is included.
+Actual efficiency will be lower when regulator quiescent current is included.
+
+Using the conservative 10 mA regulator current allowance, the estimated regulator efficiency becomes:
+
+$$
+\eta=\frac{P_{OUT}}{P_{IN}}\times100
+$$
+
+$$
+\eta=\frac{0.971875}{1.839375}\times100
+$$
+
+$$
+\eta\approx52.8\%
+$$
+
+A switching voltage regulator could improve efficiency and reduce heat dissipation in a future hardware revision.
 
 ---
 
@@ -221,9 +285,11 @@ The subsystem is powered by an external AC/DC wall adapter connected through bar
 | Rated output power | 27 W |
 | Connector polarity | Center positive |
 
+The selected adapter provides the input voltage required by the L7805ABV voltage regulator and sufficient nominal current capacity for the microphone subsystem.
+
 ### Input Protection
 
-A 1 A fast-acting fuse provides protection for the subsystem power input.
+A 1 A fast-acting fuse provides overcurrent protection for the subsystem power input.
 
 | Component | Specification |
 |---|---|
@@ -231,6 +297,8 @@ A 1 A fast-acting fuse provides protection for the subsystem power input.
 | Part number | 0217001.MXP |
 | Fuse rating | 1 A |
 | Fuse dimensions | 5 × 20 mm |
+
+The fuse rating is greater than the estimated normal operating current and provides protection against excessive input current.
 
 ### External Supply Current Budget
 
@@ -245,7 +313,7 @@ A conservative additional 10 mA allowance is included for voltage regulator quie
 | Remaining adapter current capacity | 2795.625 mA |
 | Input fuse rating | 1000 mA |
 
-The estimated adapter input power is:
+The estimated DC power supplied by the adapter is:
 
 $$
 P_{IN}=VI
@@ -259,9 +327,23 @@ $$
 P_{IN}\approx1.839\text{ W}
 $$
 
-The selected adapter provides sufficient current capacity for the estimated subsystem requirements.
+The estimated percentage of the adapter's rated current capacity used by the subsystem is:
 
-Although the adapter is rated for 3 A, the subsystem draws current according to its electrical load. The input circuit is protected by the 1 A fuse.
+$$
+\frac{204.375}{3000}\times100
+$$
+
+$$
+\approx6.81\%
+$$
+
+The selected adapter provides sufficient nominal current capacity for the estimated subsystem requirements.
+
+Although the adapter is rated for 3 A, the subsystem draws current according to its electrical load.
+
+The input circuit is protected by the 1 A fuse. The remaining adapter capacity does not represent additional usable current through the fused subsystem.
+
+The calculated 1.839 W represents the estimated DC power delivered to the microphone subsystem and does not include losses inside the AC/DC wall adapter.
 
 ### Power Architecture
 
@@ -277,13 +359,21 @@ The regulated supply powers:
 - Indicator LEDs.
 - Pushbutton circuit.
 
+The microphone subsystem communicates with the speaker subsystem through UART1 using a shared ground reference.
+
+The power budget represents the microphone subsystem only and does not include the power requirements of the speaker or motor subsystems.
+
 ---
 
 ## Section E — Battery Life
 
-Battery life is not applicable to the manufactured microphone subsystem because it uses an external AC/DC wall adapter.
+Battery life is not applicable to the final manufactured microphone subsystem because it uses an external AC/DC wall adapter.
 
-A rechargeable battery power architecture may be evaluated separately during final team integration if required.
+The external power supply architecture was retained in the final manufactured design.
+
+A battery-powered architecture could be evaluated as a potential future improvement if portability becomes a product requirement.
+
+No battery capacity or operating time is claimed for the final manufactured microphone subsystem.
 
 ---
 
@@ -297,36 +387,56 @@ A rechargeable battery power architecture may be evaluated separately during fin
 | Estimated circuit load | 155.5 mA |
 | Current safety margin | 25% |
 | Margin-adjusted load | 194.375 mA |
+| Rounded design current | 195 mA |
 | Estimated adapter current | 204.375 mA |
 | Estimated regulated load power | 0.972 W |
-| Estimated input power | 1.839 W |
+| Estimated DC input power | 1.839 W |
 | Approximate regulator dissipation, excluding quiescent current | 0.778 W |
+| Approximate regulator dissipation, including current allowance | 0.868 W |
 | Approximate ideal regulator efficiency | 55.6% |
+| Estimated efficiency including current allowance | 52.8% |
+| Adapter rated current utilization | 6.81% |
 | Input fuse rating | 1 A |
+| Battery life | Not applicable |
 
 ---
 
 ## Hardware Verification
 
-The microphone subsystem PCB was manufactured, assembled,
-programmed, and tested.
+The microphone subsystem PCB was manufactured, assembled, programmed, and tested.
 
-Individual hardware verification was demonstrated to the
-instructor on November 25, 2026.
+Individual hardware verification was demonstrated to the instructor on November 25, 2026.
 
-The power budget represents calculated design allowances.
-Actual operating current and regulator temperature have not
-been recorded as part of this power budget.
+The final microphone subsystem successfully performed the following operations:
+
+- Microphone signal acquisition.
+- Analog signal amplification and conditioning.
+- ADC sampling and DAC operation.
+- Collection of 2,000 ADC samples.
+- Peak-to-peak signal amplitude calculation.
+- Conversion of microphone amplitude into a sound level between 1 and 100.
+- UART1 communication with the speaker subsystem.
+- UART3 debugging through PuTTY.
+- PCB pushbutton and red LED operation.
+- Onboard Curiosity Nano pushbutton and yellow LED operation.
+
+The microphone subsystem successfully transmitted sound-level information to Stellan's speaker subsystem during final team integration.
+
+The manufactured power architecture supported the demonstrated microphone subsystem functionality.
+
+The power budget represents calculated design allowances rather than measured operating currents.
+
+Actual operating current, regulator temperature, and power supply efficiency were not recorded as part of this power budget.
+
+Successful hardware operation verifies subsystem functionality but does not independently verify the calculated current consumption or thermal performance.
 
 ---
 
 ## Original Power Budget Spreadsheet Images
 
-The following images document the preliminary power budget
-developed during the external design review.
+The following images document the preliminary power budget developed during the external design review.
 
-The revised calculations presented above supersede the
-preliminary component current estimates.
+The revised calculations presented above supersede the preliminary component current estimates.
 
 ### Component Current Requirements and 5 V Rail
 
@@ -348,20 +458,31 @@ preliminary component current estimates.
 
 ## Design Conclusions
 
-The microphone subsystem uses a single regulated 5 V supply.
+The final manufactured microphone subsystem uses a single nominal regulated 5 V supply.
 
-The estimated regulated current requirement, including a
-25% safety margin, is approximately 195 mA.
+The estimated component current requirement is 155.5 mA.
 
-The selected STMicroelectronics L7805ABV regulator and
-model 0930 external 9 V DC wall adapter provide sufficient
-nominal current capacity for the estimated load.
+Including a 25% safety margin, the estimated regulated current requirement is approximately 195 mA.
 
-Regulator heat dissipation remains an important design
-consideration.
+The selected STMicroelectronics L7805ABV regulator and model 0930 external 9 V DC wall adapter provide sufficient nominal current capacity for the estimated load.
 
-**Status: Individual Hardware Verification Complete —
-Power Budget Updated.**
+The selected 9 V input reduces calculated regulator heat dissipation compared with a 12 V input.
+
+The 1 A input fuse provides overcurrent protection for the subsystem.
+
+The final manufactured power architecture supported individual hardware verification and successful UART communication with the speaker subsystem.
+
+Potential improvements for a future hardware revision include:
+
+- Measuring actual subsystem current consumption.
+- Measuring voltage regulator operating temperature.
+- Evaluating a switching voltage regulator to improve efficiency.
+- Evaluating higher-value reference voltage divider resistors while maintaining the required reference stability.
+- Evaluating battery operation if portability becomes a product requirement.
+
+The final power budget supports the electrical design decisions made for the manufactured microphone subsystem while identifying opportunities for improved efficiency and future hardware development.
+
+**Status: Individual Hardware Verification Complete — Final Team Communication Complete — Power Budget Updated.**
 
 ---
 
