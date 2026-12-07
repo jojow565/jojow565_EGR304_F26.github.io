@@ -588,9 +588,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#block-diagram_1" class="md-nav__link">
+  <a href="#individual-block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
-      Block Diagram
+      Individual Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-block-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      Team Block Diagram
     </span>
   </a>
   
@@ -600,6 +609,24 @@
   <a href="#component-functions-and-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       Component Functions and Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#major-component-identification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Major Component Identification
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Distribution
     </span>
   </a>
   
@@ -654,6 +681,24 @@
   <a href="#final-design-verification" class="md-nav__link">
     <span class="md-ellipsis">
       Final Design Verification
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-diagram-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Block Diagram Source Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
     </span>
   </a>
   
@@ -1127,9 +1172,18 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#block-diagram_1" class="md-nav__link">
+  <a href="#individual-block-diagram" class="md-nav__link">
     <span class="md-ellipsis">
-      Block Diagram
+      Individual Block Diagram
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#team-block-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      Team Block Diagram
     </span>
   </a>
   
@@ -1139,6 +1193,24 @@
   <a href="#component-functions-and-product-requirements" class="md-nav__link">
     <span class="md-ellipsis">
       Component Functions and Product Requirements
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#major-component-identification" class="md-nav__link">
+    <span class="md-ellipsis">
+      Major Component Identification
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Distribution
     </span>
   </a>
   
@@ -1198,6 +1270,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#block-diagram-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Block Diagram Source Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1224,11 +1314,13 @@
 <h1 id="block-diagram">Block Diagram</h1>
 <p><strong>Joseph White — Team 203</strong></p>
 <p><strong>Microphone Detection Subsystem — Final Design</strong></p>
+<p><strong>Updated: December 7, 2026</strong></p>
+<hr />
 <h2 id="overview">Overview</h2>
 <p>This block diagram illustrates the major components, power distribution,
 and signal connections for the Team 203 microphone detection subsystem.</p>
 <p>The microphone converts acoustic signals into electrical signals.
-The MCP6004 operational amplifier circuit conditions the microphone
+The MCP6004-I/P operational amplifier circuit conditions the microphone
 signal before it reaches the ADC input on the PIC18F57Q43 Curiosity
 Nano development board.</p>
 <p>The microcontroller converts the conditioned analog signal into
@@ -1240,11 +1332,55 @@ from 1 to 100.</p>
 <p>The calculated sound level is transmitted to Stellan's subsystem
 using UART1 at 9600 baud. UART3 provides diagnostic information
 through PuTTY.</p>
-<p>The power architecture uses an external DC power supply and
-an LM7805 linear voltage regulator to provide a regulated 5 V rail.</p>
-<h2 id="block-diagram_1">Block Diagram</h2>
+<p>The power architecture uses an external 9 V DC, 3 A power supply
+and an STMicroelectronics L7805ABV linear voltage regulator to
+provide a regulated 5 V rail.</p>
+<h2 id="individual-block-diagram">Individual Block Diagram</h2>
 <p><img alt="Team 203 Microphone Board Block Diagram" src="../Individual.drawio.png" /></p>
-<p><em>Figure 1. Individual microphone detection subsystem block diagram.</em></p>
+<p><em>Figure 1. Final individual microphone detection subsystem block diagram.</em></p>
+<p>The block diagram identifies the major hardware components and
+primary signal connections of the manufactured microphone PCB.</p>
+<p>Additional microcontroller peripherals, power connections, and
+connector assignments are documented in the tables below and in
+the final electrical schematic.</p>
+<h2 id="team-block-diagram">Team Block Diagram</h2>
+<p><img alt="Team 203 System Block Diagram" src="../Team%20304.drawio.png" /></p>
+<p><em>Figure 2. Team 203 system-level block diagram developed during
+the project.</em></p>
+<p>The automated cat toy system consists of three primary subsystems:</p>
+<table>
+<thead>
+<tr>
+<th>Team Member</th>
+<th>Subsystem</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joseph White</td>
+<td>Microphone</td>
+<td>Detects sound and transmits relative sound levels.</td>
+</tr>
+<tr>
+<td>Stellan</td>
+<td>Speaker and system control</td>
+<td>Receives subsystem information, controls speaker operation, and communicates motor commands.</td>
+</tr>
+<tr>
+<td>Ramon</td>
+<td>Pressure sensor and motor</td>
+<td>Detects pressure and operates the motor based on system commands.</td>
+</tr>
+</tbody>
+</table>
+<p>The microphone subsystem provides acoustic information to
+Stellan's subsystem through UART communication.</p>
+<p>Stellan's subsystem receives information from both Joseph's
+and Ramon's subsystems and coordinates system operation.</p>
+<p>The individual microphone PCB contains the analog signal
+conditioning circuit, microcontroller, voltage regulator,
+debugging components, and J3 interface connector.</p>
 <h2 id="component-functions-and-product-requirements">Component Functions and Product Requirements</h2>
 <p>Each element of the subsystem contributes to the functionality,
 operation, or testing of the automated cat toy system.</p>
@@ -1258,13 +1394,13 @@ operation, or testing of the automated cat toy system.</p>
 </thead>
 <tbody>
 <tr>
-<td>Microphone</td>
+<td>Two-Wire Electret Microphone</td>
 <td>Converts sound into an electrical signal.</td>
 <td>Allows the system to detect acoustic activity.</td>
 </tr>
 <tr>
-<td>MCP6004 Operational Amplifier</td>
-<td>Conditions the microphone signal.</td>
+<td>MCP6004-I/P Operational Amplifier</td>
+<td>Conditions and amplifies the microphone signal.</td>
 <td>Provides a signal suitable for microcontroller processing.</td>
 </tr>
 <tr>
@@ -1273,8 +1409,8 @@ operation, or testing of the automated cat toy system.</p>
 <td>Helps reduce unwanted noise during sound detection.</td>
 </tr>
 <tr>
-<td>10 kΩ Potentiometer</td>
-<td>Provides analog circuit adjustment.</td>
+<td>10 kΩ Potentiometer (RV1)</td>
+<td>Provides adjustable analog bias.</td>
 <td>Allows adjustment of the signal conditioning circuit during testing.</td>
 </tr>
 <tr>
@@ -1303,12 +1439,12 @@ operation, or testing of the automated cat toy system.</p>
 <td>Allows subsystem operation to be monitored and verified.</td>
 </tr>
 <tr>
-<td>PCB Pushbutton</td>
+<td>PCB Pushbutton (SW1)</td>
 <td>Provides a manual digital input.</td>
 <td>Supports hardware and firmware testing.</td>
 </tr>
 <tr>
-<td>PCB Red LED</td>
+<td>PCB Red LED (D3)</td>
 <td>Provides visual feedback.</td>
 <td>Allows digital output operation to be verified.</td>
 </tr>
@@ -1323,13 +1459,18 @@ operation, or testing of the automated cat toy system.</p>
 <td>Allows microcontroller operation to be verified.</td>
 </tr>
 <tr>
-<td>LM7805 Voltage Regulator</td>
+<td>L7805ABV Voltage Regulator</td>
 <td>Provides a regulated 5 V supply.</td>
 <td>Supports consistent operation of the electrical components.</td>
 </tr>
 <tr>
+<td>1 A Fuse (F1)</td>
+<td>Provides overcurrent protection.</td>
+<td>Protects the subsystem power circuit.</td>
+</tr>
+<tr>
 <td>External DC Power Supply</td>
-<td>Supplies electrical power.</td>
+<td>Supplies 9 V DC power.</td>
 <td>Provides the energy required for subsystem operation.</td>
 </tr>
 <tr>
@@ -1339,6 +1480,87 @@ operation, or testing of the automated cat toy system.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="major-component-identification">Major Component Identification</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Manufacturer</th>
+<th>Part Number or Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>Microchip</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td>Operational Amplifier</td>
+<td>Microchip</td>
+<td>MCP6004-I/P</td>
+</tr>
+<tr>
+<td>Voltage Regulator</td>
+<td>STMicroelectronics</td>
+<td>L7805ABV</td>
+</tr>
+<tr>
+<td>Potentiometer</td>
+<td>XCHC Electron</td>
+<td>3296W-103, 10 kΩ</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>Unknown</td>
+<td>Class-supplied two-wire electret microphone</td>
+</tr>
+<tr>
+<td>PCB Pushbutton</td>
+<td>Unknown</td>
+<td>Momentary pushbutton</td>
+</tr>
+<tr>
+<td>PCB Red LED</td>
+<td>Unknown</td>
+<td>Red indicator LED</td>
+</tr>
+<tr>
+<td>Fuse</td>
+<td>Littelfuse</td>
+<td>0217001.MXP</td>
+</tr>
+<tr>
+<td>External Power Supply</td>
+<td>Unbranded</td>
+<td>Model 0930, 9 V DC / 3 A</td>
+</tr>
+<tr>
+<td>J3 Connector</td>
+<td>Unknown</td>
+<td>8-pin, 2.54 mm header</td>
+</tr>
+</tbody>
+</table>
+<p>Manufacturer and part number information is included where
+the component could be positively identified.</p>
+<h2 id="power-distribution">Power Distribution</h2>
+<p>The microphone subsystem uses an external 9 V DC, 3 A
+power supply connected through the PCB barrel jack J1.</p>
+<p>The input passes through the 1 A fuse F1 before reaching
+the L7805ABV voltage regulator.</p>
+<p>The regulator provides a regulated 5 V supply for the
+microcontroller and supporting circuitry.</p>
+<p>The primary power path is:</p>
+<p><strong>9 V DC Power Supply → J1 → F1 → L7805ABV → Regulated 5 V Rail</strong></p>
+<p>The regulated supply powers the microphone bias circuit,
+operational amplifier, voltage reference circuit,
+microcontroller, and supporting digital circuitry.</p>
+<p>A common ground is maintained throughout the subsystem
+and shared with the receiving subsystem during UART
+communication.</p>
+<p>Additional power calculations are provided in the
+<a href="../../05-Power-Budget/Power-Budget/">Power Budget</a>.</p>
 <h2 id="microcontroller-pin-assignments">Microcontroller Pin Assignments</h2>
 <table>
 <thead>
@@ -1346,6 +1568,7 @@ operation, or testing of the automated cat toy system.</p>
 <th>Pin</th>
 <th>Function</th>
 <th>Direction</th>
+<th>Final Design Status</th>
 </tr>
 </thead>
 <tbody>
@@ -1353,104 +1576,151 @@ operation, or testing of the automated cat toy system.</p>
 <td>RA0</td>
 <td>Microphone ADC</td>
 <td>Input</td>
+<td>Connected to conditioned microphone signal.</td>
 </tr>
 <tr>
 <td>RA1</td>
 <td>INT_OUT</td>
 <td>Output</td>
+<td>Initialized LOW; not required for final communication.</td>
 </tr>
 <tr>
 <td>RA2</td>
 <td>DAC</td>
 <td>Output</td>
+<td>Configured in firmware but not routed to J3.</td>
 </tr>
 <tr>
 <td>RC6</td>
 <td>UART1 Team Communication TX</td>
 <td>Output</td>
+<td>Transmits sound levels to Stellan.</td>
 </tr>
 <tr>
 <td>RC7</td>
 <td>UART1 Team Communication RX</td>
 <td>Input</td>
+<td>Configured for reception.</td>
 </tr>
 <tr>
 <td>RD1</td>
 <td>PCB Pushbutton</td>
 <td>Input</td>
+<td>Active LOW.</td>
 </tr>
 <tr>
 <td>RD2</td>
 <td>PCB Red LED</td>
 <td>Output</td>
+<td>Active HIGH.</td>
 </tr>
 <tr>
 <td>RB4</td>
 <td>Nano Pushbutton</td>
 <td>Input</td>
+<td>Active LOW.</td>
 </tr>
 <tr>
 <td>RF3</td>
 <td>Nano Yellow LED</td>
 <td>Output</td>
+<td>Active LOW.</td>
 </tr>
 <tr>
 <td>RF0</td>
 <td>UART3 PuTTY TX</td>
 <td>Output</td>
+<td>Diagnostic communication.</td>
 </tr>
 <tr>
 <td>RF1</td>
 <td>UART3 PuTTY RX</td>
 <td>Input</td>
+<td>Diagnostic communication.</td>
+</tr>
+<tr>
+<td>RB7</td>
+<td>UART2 RX</td>
+<td>Input</td>
+<td>Configured in MCC but not required for final operation.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="pcb-connector-pin-assignments">PCB Connector Pin Assignments</h2>
-<p>The J3 connector provides access to the analog signals,
+<p>The J3 connector provides access to analog signals,
 digital signals, UART communication, and common ground.</p>
 <table>
 <thead>
 <tr>
 <th>J3 Pin</th>
 <th>Signal</th>
+<th>Connection</th>
+<th>Final Design Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>DAC_OUT</td>
+<td>Not connected to RA2</td>
+<td>Labeled but not routed to the DAC output.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>RA0_ADC</td>
+<td>RA0</td>
+<td>Conditioned microphone signal.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>UART_TX</td>
+<td>RC6</td>
+<td>Used to transmit sound levels to Stellan.</td>
 </tr>
 <tr>
 <td>4</td>
 <td>UART_RX</td>
+<td>RC7</td>
+<td>Available for UART reception.</td>
 </tr>
 <tr>
 <td>5</td>
 <td>INT_OUT</td>
+<td>RA1</td>
+<td>Initialized LOW; not used for final communication.</td>
 </tr>
 <tr>
 <td>6</td>
 <td>BTN</td>
+<td>RD1 / SW1</td>
+<td>PCB pushbutton signal, active LOW.</td>
 </tr>
 <tr>
 <td>7</td>
 <td>LED</td>
+<td>RD2 / D3</td>
+<td>PCB red LED control signal, active HIGH.</td>
 </tr>
 <tr>
 <td>8</td>
 <td>GND</td>
+<td>Common Ground</td>
+<td>Shared electrical ground.</td>
 </tr>
 </tbody>
 </table>
+<p>The connector table documents the complete electrical
+assignments of J3, including connections not individually
+illustrated in Figure 1.</p>
+<p>The DAC peripheral is configured on RA2 in the firmware.
+However, the manufactured PCB does not route RA2 to J3
+pin 1.</p>
+<p>This limitation did not prevent successful microphone
+operation or team communication.</p>
+<p>Connecting RA2 to J3 pin 1 is identified as a proposed
+improvement in the
+<a href="../../08-Hardware-V2/hardware-v2/">Hardware V2.0</a>
+section.</p>
 <h2 id="signal-processing">Signal Processing</h2>
 <p>The final microphone subsystem processes acoustic signals
 using the following sequence:</p>
@@ -1470,6 +1740,11 @@ using the following sequence:</p>
 <p>The relative sound level represents the measured signal
 amplitude rather than a calibrated sound pressure level
 in decibels.</p>
+<p>The DAC is also updated using the ADC reading converted
+from a 12-bit value to an 8-bit value.</p>
+<p>The complete firmware implementation is provided in the
+<a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a>
+section.</p>
 <h2 id="team-communication">Team Communication</h2>
 <p>The microphone subsystem communicates with Stellan's
 subsystem using UART1.</p>
@@ -1510,6 +1785,10 @@ subsystem using UART1.</p>
 <td>Relative Sound Level</td>
 </tr>
 <tr>
+<td>Message Format</td>
+<td>Single raw numerical byte</td>
+</tr>
+<tr>
 <td>Data Range</td>
 <td>1–100</td>
 </tr>
@@ -1530,6 +1809,10 @@ subsystem using UART1.</p>
 <td>Pin 3</td>
 </tr>
 <tr>
+<td>J3 Receive Pin</td>
+<td>Pin 4</td>
+</tr>
+<tr>
 <td>J3 Ground Pin</td>
 <td>Pin 8</td>
 </tr>
@@ -1537,7 +1820,13 @@ subsystem using UART1.</p>
 </table>
 <p>The microphone subsystem transmits data through its UART
 TX connection to the receiving UART input on Stellan's
-subsystem. Both subsystems share a common ground.</p>
+subsystem.</p>
+<p>Both subsystems share a common ground.</p>
+<p>The primary communication path is:</p>
+<p><strong>PIC18F57Q43 RC6 → J3 Pin 3 → Stellan's UART RX</strong></p>
+<p><strong>J3 Pin 8 → Stellan's Common Ground</strong></p>
+<p>The transmitted value is a single numerical byte rather
+than an ASCII text string.</p>
 <p>UART3 operates independently from UART1 and provides
 diagnostic information through PuTTY during testing.</p>
 <h2 id="changes-from-preliminary-design">Changes from Preliminary Design</h2>
@@ -1545,6 +1834,9 @@ diagnostic information through PuTTY during testing.</p>
 as the hardware and software designs were developed and tested.</p>
 <p>The final design includes the following improvements:</p>
 <ul>
+<li>Identification of the microphone as a two-wire electret microphone.</li>
+<li>Identification of the final operational amplifier and voltage regulator.</li>
+<li>Addition of the adjustable 10 kΩ potentiometer to the block diagram.</li>
 <li>Implementation of ADC and DAC functionality.</li>
 <li>Addition of peak-to-peak amplitude calculations.</li>
 <li>Conversion of microphone readings into relative sound
@@ -1554,7 +1846,15 @@ as the hardware and software designs were developed and tested.</p>
 <li>Integration of PCB and Nano pushbuttons and LEDs.</li>
 <li>Identification of the final J3 connector pin assignments.</li>
 <li>Manufacturing, assembly, and testing of the custom PCB.</li>
+<li>Documentation of the DAC routing limitation.</li>
+<li>Verification of communication with Stellan's subsystem.</li>
 </ul>
+<p>Team integration established the need for the microphone
+subsystem to transmit a consistent numerical sound-level
+value rather than only providing individual ADC readings.</p>
+<p>The final firmware was therefore developed to calculate
+peak-to-peak amplitude and transmit a relative sound
+level between 1 and 100.</p>
 <p>These changes allowed the subsystem to progress from an
 initial microphone detection concept to a functional
 subsystem capable of communicating with the team system.</p>
@@ -1566,6 +1866,28 @@ minimum and maximum ADC readings, peak-to-peak amplitude,
 and calculated sound levels.</p>
 <p>Testing demonstrated that the calculated sound level
 responded to changes in acoustic input.</p>
+<p>Example readings observed during testing are shown below.</p>
+<table>
+<thead>
+<tr>
+<th>Acoustic Condition</th>
+<th style="text-align: right;">Peak-to-Peak ADC Amplitude</th>
+<th style="text-align: right;">Relative Sound Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quiet environment</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Louder acoustic input</td>
+<td style="text-align: right;">638</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
 <p>UART communication between the microphone subsystem
 and Stellan's subsystem was successfully established
 and verified at 9600 baud.</p>
@@ -1573,12 +1895,37 @@ and verified at 9600 baud.</p>
 function of detecting sound, processing the microphone
 signal, and transmitting the calculated sound level to
 the receiving subsystem.</p>
+<h2 id="block-diagram-source-files">Block Diagram Source Files</h2>
+<p>The following files provide access to the block diagram
+images and supporting source documentation.</p>
+<ul>
+<li><a href="../Individual.drawio.png">Download Final Individual Block Diagram</a></li>
+<li><a href="../Team%20304.drawio.png">Download Team Block Diagram</a></li>
+<li><a href="../Block_Diagram_Source.zip">Download Block Diagram Source Files (ZIP)</a></li>
+</ul>
+<p>The source archive is provided to support future editing
+and development of the microphone subsystem block diagram.</p>
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../../02-Component-Selection/Component-Selection/">Component Selection</a></li>
+<li><a href="../../03-BOM/BOM/">Bill of Materials</a></li>
+<li><a href="../../04-Schematic/schematic/">Schematic Design</a></li>
+<li><a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></li>
+<li><a href="../../06-PCB-Design/pcb-design/">PCB Design</a></li>
+<li><a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
+<li><a href="../../08-Hardware-V2/hardware-v2/">Hardware V2.0</a></li>
+<li><a href="../../09-Resources/resources/">Resources</a></li>
+<li><a href="../../Appendix/">Appendix</a></li>
+</ul>
 
 
 
 
 
 
+
+  
+  
 
 
 
