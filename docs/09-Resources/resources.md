@@ -1,11 +1,11 @@
 ---
 title: Resources
 tags:
-- Resources
-- Project Files
-- Firmware
-- KiCad
-- Manufacturing
+  - Resources
+  - Project Files
+  - Firmware
+  - KiCad
+  - Manufacturing
 ---
 
 # Resources — Microphone Subsystem
@@ -16,7 +16,7 @@ tags:
 
 ## Overview
 
-This page provides a centralized location for the engineering documentation, electrical design files, manufacturing files, microcontroller firmware, power budget calculations, and supporting resources developed for the microphone subsystem of the automated cat-toy project.
+This page provides a centralized location for the engineering documentation, block diagrams, electrical design files, manufacturing files, microcontroller firmware, power budget calculations, and supporting resources developed for the microphone subsystem of the automated cat-toy project.
 
 These resources document the design, manufacturing, assembly, programming, hardware verification, and final team integration of the microphone subsystem.
 
@@ -26,6 +26,9 @@ These resources document the design, manufacturing, assembly, programming, hardw
 
 | Resource | File Type | Description |
 |---|---|---|
+| Individual Block Diagram | PNG | Final microphone subsystem architecture |
+| Team Block Diagram | PNG | Team 203 system-level architecture |
+| Block Diagram Source Files | ZIP | Supporting block diagram source files |
 | Electrical Schematic | PDF | Final electrical schematic |
 | KiCad Project | ZIP | Editable schematic and PCB design files |
 | Gerber Manufacturing Files | ZIP | PCB fabrication files |
@@ -42,7 +45,9 @@ These resources document the design, manufacturing, assembly, programming, hardw
 
 ## 1. Block Diagram Resources
 
-The individual block diagram documents the microphone subsystem architecture, power distribution, analog signal conditioning, microcontroller connections, and team communication interface.
+The individual block diagram documents the microphone subsystem architecture, major hardware components, analog signal conditioning, microcontroller connections, and primary interface signals.
+
+Additional power distribution, peripheral configuration, and connector assignments are documented in the Block Diagram and Schematic sections.
 
 The team block diagram documents the relationship between the microphone, speaker, and motor subsystems.
 
@@ -50,8 +55,16 @@ The team block diagram documents the relationship between the microphone, speake
 
 ### Block Diagram Images
 
-- [Individual Block Diagram](../01-Block-Diagram/Individual.drawio.png)
-- [Team Block Diagram](../01-Block-Diagram/Team%20304.drawio.png)
+- [Download Final Individual Block Diagram](../01-Block-Diagram/Individual.drawio.png)
+- [Download Team 203 Block Diagram](../01-Block-Diagram/Team203Diagram.drawio.png)
+
+### Block Diagram Source Files
+
+The source archive provides supporting files for future editing and development of the individual microphone subsystem block diagram.
+
+**[Download Block Diagram Source Files (ZIP)](../01-Block-Diagram/Block_Diagram_Source.zip)**
+
+The team block diagram represents the system-level architecture developed during the project. Final individual component identification and electrical connections are documented separately in the microphone subsystem documentation.
 
 ---
 
@@ -336,6 +349,9 @@ The physical hardware design is documented through the KiCad PCB project, PCB la
 
 | Project Resource | Status |
 |---|---|
+| Individual Block Diagram | Complete |
+| Team Block Diagram | Available |
+| Block Diagram Source Archive | Uploaded |
 | Electrical Schematic | Complete |
 | Component Selection | Complete |
 | Bill of Materials | Complete |
@@ -358,7 +374,7 @@ The physical hardware design is documented through the KiCad PCB project, PCB la
 
 The resources provided on this page document the development of the microphone subsystem from preliminary design through manufacturing, assembly, firmware development, hardware verification, and final team integration.
 
-The electrical design files, manufacturing files, final power budget workbook, and final MPLAB X project provide the engineering resources necessary to review and continue development of the microphone subsystem.
+The block diagrams, supporting source files, electrical design files, manufacturing files, final power budget workbook, and final MPLAB X project provide engineering resources necessary to review and continue development of the microphone subsystem.
 
 The original preliminary power budget and hardware verification firmware are retained separately from the final project files to document the development process.
 
