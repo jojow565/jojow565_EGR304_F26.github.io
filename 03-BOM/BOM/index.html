@@ -2008,9 +2008,9 @@
 <td>Analog microphone input</td>
 </tr>
 <tr>
-<td>DAC_OUT</td>
+<td>DAC_OUT (intended)</td>
 <td>RA2</td>
-<td>Analog DAC output</td>
+<td>Configured analog DAC output; not routed to J3</td>
 </tr>
 <tr>
 <td>INT_OUT</td>
@@ -2069,7 +2069,8 @@
 </tr>
 </tbody>
 </table>
-<p>The microcontroller configuration supports microphone signal acquisition, analog output, serial communication, and independent operation of the PCB and Nano pushbuttons and LEDs.</p>
+<p>The microcontroller configuration supports microphone signal acquisition, DAC conversion, serial communication, and independent operation of the PCB and Nano pushbuttons and LEDs.</p>
+<p>DAC1 is configured to output through RA2. However, the manufactured PCB does not contain an electrical connection between RA2 and J3 pin 1.</p>
 <p>UART2 is configured in MCC but is not required for the final microphone-to-speaker communication.</p>
 <p>The complete MCC configuration is documented on the Component Selection page.</p>
 <p><a href="../../02-Component-Selection/Component-Selection/">Component Selection</a></p>
@@ -2112,14 +2113,16 @@
 <p>KiCad footprint:</p>
 <p><code>Fuse:Fuseholder_Clip-5x20mm_Bel_FC-203-22_Lateral_P17.80x5.00mm_D1.17mm_Horizontal</code></p>
 <h3 id="team-interface-connector">Team Interface Connector</h3>
-<p>Connector J3 is an eight-pin, 2.54 mm header that provides access to the microphone subsystem's analog signals, digital signals, UART communication, and common ground.</p>
+<p>Connector J3 is an eight-pin, 2.54 mm header intended to provide access to the microphone subsystem's analog signals, digital signals, UART communication, and common ground.</p>
+<p>The following table documents the intended connector assignments and the connections implemented on the manufactured PCB.</p>
 <table>
 <thead>
 <tr>
 <th>J3 Pin</th>
-<th>Signal</th>
-<th>PIC Connection</th>
+<th>Signal Label</th>
+<th>Intended PIC Connection</th>
 <th>Function</th>
+<th>Manufactured PCB Connection</th>
 </tr>
 </thead>
 <tbody>
@@ -2128,53 +2131,65 @@
 <td>DAC_OUT</td>
 <td>RA2</td>
 <td>Analog DAC output</td>
+<td>Not connected to RA2</td>
 </tr>
 <tr>
 <td>2</td>
 <td>RA0_ADC</td>
 <td>RA0</td>
 <td>Conditioned microphone signal</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>3</td>
 <td>UART_TX</td>
 <td>RC6</td>
 <td>UART1 transmit</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>4</td>
 <td>UART_RX</td>
 <td>RC7</td>
 <td>UART1 receive</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>5</td>
 <td>INT_OUT</td>
 <td>RA1</td>
 <td>Additional digital output</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>6</td>
 <td>BTN</td>
 <td>RD1</td>
 <td>PCB pushbutton signal</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>7</td>
 <td>LED</td>
 <td>RD2</td>
 <td>PCB red LED signal</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>8</td>
 <td>GND</td>
 <td>Common ground</td>
 <td>Ground reference</td>
+<td>Connected</td>
 </tr>
 </tbody>
 </table>
+<p>J3 pin 1 is labeled DAC_OUT in the electrical schematic. However, RA2 is not electrically connected to this connector pin on the manufactured PCB.</p>
+<p>The remaining seven connector pins are connected to their designated signals according to the manufactured schematic.</p>
 <p>The final team communication uses J3 pin 3 for UART transmission and J3 pin 8 for the common ground connection.</p>
-<p>The remaining connector pins provide access to the other signals implemented in the electrical schematic.</p>
+<p>The missing DAC connection does not affect the required UART-based team communication.</p>
+<p>Completing the RA2 connection to J3 pin 1 is documented as a proposed Hardware V2.0 improvement.</p>
+<p><a href="../../08-Hardware-V2/hardware-v2/">Hardware V2.0 Recommendations</a></p>
 <hr />
 <h2 id="pcb-specifications">PCB Specifications</h2>
 <table>
@@ -2286,7 +2301,7 @@
 <ul>
 <li>Microphone ADC acquisition on RA0.</li>
 <li>Conversion of 12-bit ADC data to an 8-bit DAC value.</li>
-<li>Analog DAC output on RA2.</li>
+<li>Updating the DAC1 peripheral configured for RA2.</li>
 <li>Collection of 2,000 ADC samples.</li>
 <li>Calculation of minimum and maximum ADC values.</li>
 <li>Calculation of peak-to-peak signal amplitude.</li>
@@ -2296,6 +2311,7 @@
 <li>PCB pushbutton and red LED operation.</li>
 <li>Nano pushbutton and yellow LED operation.</li>
 </ul>
+<p>The DAC peripheral remains configured in the firmware, but the analog DAC signal is not routed to J3 pin 1 on the manufactured PCB.</p>
 <p>Individual subsystem hardware verification was demonstrated to the instructor on November 25, 2026.</p>
 <h3 id="final-team-integration">Final Team Integration</h3>
 <p>The microphone subsystem was successfully connected to Stellan's speaker subsystem during final team integration.</p>
@@ -2349,10 +2365,15 @@
 <td>Ground connection</td>
 <td>J3 pin 8</td>
 </tr>
+<tr>
+<td>Transmitted sound-level range</td>
+<td>1–100</td>
+</tr>
 </tbody>
 </table>
 <p>The speaker subsystem successfully received the sound-level information transmitted by the microphone subsystem.</p>
 <p>The final hardware and firmware supported the required microphone-to-speaker communication for the team's interactive cat-toy project.</p>
+<p>The DAC connection was not required for successful final team integration.</p>
 <p><a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></p>
 <hr />
 <h2 id="design-status">Design Status</h2>
@@ -2362,6 +2383,7 @@
 <p>The final assembled PCB uses the capacitor values specified in the electrical schematic.</p>
 <p>The components documented in this bill of materials support the required sound detection, signal conditioning, power regulation, microcontroller processing, and team communication functions.</p>
 <p>The exact manufacturer and model of the existing electret microphone remain unidentified.</p>
+<p>The missing connection between RA2 and J3 pin 1 is documented as a limitation of the original manufactured design and a proposed improvement for Hardware V2.0.</p>
 <p>The final bill of materials documents the implemented microphone subsystem rather than the original preliminary component selections.</p>
 <hr />
 <h2 id="related-documentation">Related Documentation</h2>
@@ -2372,6 +2394,8 @@
 <li><a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></li>
 <li><a href="../../06-PCB-Design/pcb-design/">PCB Design</a></li>
 <li><a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
+<li><a href="../../08-Hardware-V2/hardware-v2/">Hardware V2.0</a></li>
+<li><a href="../../09-Resources/resources/">Resources</a></li>
 </ul>
 
 
