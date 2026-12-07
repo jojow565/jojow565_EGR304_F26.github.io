@@ -9,15 +9,17 @@ tags:
 
 **EGR 304 | Team 203 | Joseph White**
 
-**Updated: November 25, 2026**
+**Updated: December 7, 2026**
 
 ## Introduction
 
 The microphone subsystem detects sound for the team's interactive cat-toy project. An analog electret condenser microphone feeds a signal-conditioning amplifier and low-pass filter, which supplies the RA0 ADC input on the PIC18F57Q43 Curiosity Nano.
 
+The final firmware processes 2,000 ADC samples to calculate the peak-to-peak amplitude of the microphone signal. This amplitude is converted into a sound level between 1 and 100 and transmitted to the team's speaker subsystem using UART communication.
+
 The subsystem uses an external 9 V DC wall adapter and an STMicroelectronics L7805ABV voltage regulator to provide a regulated 5 V supply.
 
-Components were evaluated based on electrical compatibility, power consumption, PCB integration, cost, availability, and audio performance.
+Components were evaluated based on electrical compatibility, power consumption, PCB integration, cost, availability, audio performance, and team product requirements.
 
 ---
 
@@ -53,7 +55,11 @@ The existing electret condenser microphone was selected because it was already a
 
 The microphone is biased through resistor R6. Capacitor C4 provides AC coupling between the microphone and amplifier circuit.
 
-The selected microphone was installed on the manufactured subsystem and tested during hardware verification.
+The selected microphone was installed on the manufactured subsystem and tested during hardware verification and final team integration.
+
+### Relationship to Team Product Requirements
+
+The microphone provides the sound-detection capability required by the interactive cat toy. It allows the system to respond to changes in surrounding sound levels and provides the input signal required for communication with the speaker subsystem.
 
 ---
 
@@ -93,8 +99,7 @@ The nominal inverting-stage voltage gain is:
 
 $$
 A_v=-\frac{R_8}{R_5}
-=-\frac{100000}{100}
-\times\frac{100}{1000}
+=-\frac{100000}{1000}
 =-100
 $$
 
@@ -117,6 +122,14 @@ $$
 f_c=\frac{1}{2\pi(220)(0.22\times10^{-6})}
 \approx3288\text{ Hz}
 $$
+
+### Relationship to Team Product Requirements
+
+The microphone produces a relatively small analog signal. The operational amplifier increases the signal amplitude so the microcontroller can detect changes in sound levels.
+
+The adjustable reference voltage allows the analog signal to be biased within the ADC input range. The low-pass filter reduces higher-frequency signal components before ADC sampling.
+
+These components support sound detection and provide a conditioned analog signal for the final sound-level calculation.
 
 ---
 
@@ -166,13 +179,19 @@ $$
 P=(9-5)(0.1)=0.4\text{ W}
 $$
 
-Actual regulator power dissipation depends on the measured subsystem current.
+Actual regulator power dissipation depends on the measured subsystem current. The 100 mA value is an example calculation and is not a measured current value.
 
 ### 3.3 V Regulation
 
 A separate 3.3 V regulator was considered during preliminary design because the original MEMS microphone candidates required a lower supply voltage.
 
 The final implemented design uses an electret condenser microphone with a resistive bias circuit. Therefore, a separate 3.3 V regulator is not included in the manufactured subsystem.
+
+### Relationship to Team Product Requirements
+
+The voltage regulator provides the nominal 5 V supply required by the microphone signal-conditioning circuit and supporting electronics.
+
+Using a linear regulator also simplifies PCB assembly and avoids introducing switching-regulator noise into the microphone circuit.
 
 ---
 
@@ -207,11 +226,17 @@ The selected adapter was already available and provides the nominal 9 V DC input
 
 The external power supply connects to barrel jack J1. A 1 A fuse provides input protection before power reaches the L7805ABV voltage regulator.
 
+The 3 A rating represents the maximum rated output current of the adapter, not the actual current consumed by the microphone subsystem.
+
 ### Power Architecture
 
 **9 V DC Wall Adapter → J1 → 1 A Fuse → L7805ABV → Regulated 5 V Supply**
 
-The regulated 5 V supply powers the microphone bias circuit, operational amplifier, microcontroller, and indicator LEDs.
+The regulated 5 V supply is intended to power the microphone bias circuit, operational amplifier, microcontroller, and indicator LEDs.
+
+### Relationship to Team Product Requirements
+
+The external power supply provides continuous power for subsystem operation, hardware verification, and team integration without requiring battery replacement.
 
 ---
 
@@ -235,9 +260,38 @@ The PIC18F57Q43 Curiosity Nano is the development board used for the microphone 
 
 [Microchip PIC18F57Q43 Product Information](https://www.microchip.com/en-us/product/PIC18F57Q43)
 
+### Relationship to Team Product Requirements
+
+The PIC18F57Q43 provides the ADC, DAC, UART, and GPIO peripherals required by the microphone subsystem.
+
+The ADC samples the conditioned microphone signal. The microcontroller processes 2,000 ADC samples to determine the peak-to-peak signal amplitude and converts the result into a sound level between 1 and 100.
+
+UART1 transmits the calculated sound level to the speaker subsystem. UART3 provides serial debugging through PuTTY.
+
+The DAC provides an analog output for hardware verification, while the GPIO pins support the pushbuttons, LEDs, and additional connector signals.
+
 ---
 
-## 6. MPLAB Code Configurator (MCC)
+## 6. Final Major Component Summary
+
+The following table summarizes the major components selected for the final manufactured microphone subsystem.
+
+| Component | Manufacturer | Part Number / Model | Reference | Purpose |
+|---|---|---|---|---|
+| Electret condenser microphone | Unidentified | Unidentified | MK1 | Detect surrounding sound |
+| Quad operational amplifier | Microchip Technology | MCP6004-I/P | U3 | Amplify and condition the microphone signal |
+| Voltage regulator | STMicroelectronics | L7805ABV | U1 | Provide nominal 5 V regulated power |
+| Microcontroller development board | Microchip Technology | PIC18F57Q43 Curiosity Nano | U2 | Process microphone data and communicate with the team |
+| External power supply | Unbranded | 0930, 9 V DC / 3 A | External | Supply input power to the subsystem |
+| Eight-pin team connector | Unidentified | Generic eight-pin connector | J3 | Provide electrical connections between subsystems |
+
+Passive components, indicator LEDs, and pushbuttons are documented in the Bill of Materials.
+
+[Bill of Materials](../03-BOM/BOM.md)
+
+---
+
+## 7. MPLAB Code Configurator (MCC)
 
 The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator in MPLAB X IDE v6.35.
 
@@ -246,8 +300,11 @@ The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator in M
 - ADC: Microphone signal acquisition on RA0.
 - DAC1: Analog signal reproduction on RA2.
 - UART1: Team subsystem communication.
+- UART2: Additional configured receive input on RB7.
 - UART3: USB serial debugging through PuTTY.
 - GPIO: Pushbuttons, LEDs, and digital output.
+
+UART2 remains configured in MCC but is not required for the final microphone-to-speaker communication.
 
 ### ADC Configuration
 
@@ -272,6 +329,8 @@ The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator in M
 | Positive reference | VDD |
 | Negative reference | VSS |
 
+The 12-bit ADC reading is converted to an 8-bit DAC value by shifting the ADC result four bits to the right.
+
 ### UART Configuration
 
 | Parameter | Team Communication | PuTTY Debugging |
@@ -288,72 +347,108 @@ The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator in M
 
 ### MCC Pin Assignments
 
-| PIC Pin | Peripheral | Direction | Custom Name | Function |
-|---|---|---|---|---|
-| RA0 | ADC | Input | IO_RA0 | Microphone analog input |
-| RA1 | GPIO | Output | INT_OUT | Digital detection output |
-| RA2 | DAC1 | Output | IO_RA2 | Analog output |
-| RC6 | UART1 | Output | IO_RC6 | Team UART transmit |
-| RC7 | UART1 | Input | IO_RC7 | Team UART receive |
-| RD1 | GPIO | Input | BUTTON | PCB pushbutton |
-| RD2 | GPIO | Output | RED_LED | PCB red LED |
-| RB4 | GPIO | Input | NANO_BUTTON | Nano pushbutton |
-| RF3 | GPIO | Output | NANO_LED | Nano yellow LED |
-| RF0 | UART3 | Output | IO_RF0 | PuTTY transmit |
-| RF1 | UART3 | Input | IO_RF1 | PuTTY receive |
+| PIC Pin | Package Pin | Peripheral | Direction | Custom Name | Function |
+|---|---|---|---|---|---|
+| RA0 | 21 | ADC | Input | IO_RA0 | Microphone analog input |
+| RA1 | 22 | GPIO | Output | INT_OUT | Additional digital output |
+| RA2 | 23 | DAC1 | Output | IO_RA2 | Analog output |
+| RC6 | 48 | UART1 | Output | IO_RC6 | Team UART transmit |
+| RC7 | 1 | UART1 | Input | IO_RC7 | Team UART receive |
+| RD1 | 43 | GPIO | Input | BUTTON | PCB pushbutton |
+| RD2 | 44 | GPIO | Output | RED_LED | PCB red LED |
+| RB4 | 16 | GPIO | Input | NANO_BUTTON | Nano pushbutton |
+| RB7 | 19 | UART2 | Input | IO_RB7 | Additional configured UART receive |
+| RF3 | 39 | GPIO | Output | NANO_LED | Nano yellow LED |
+| RF0 | 36 | UART3 | Output | IO_RF0 | PuTTY transmit |
+| RF1 | 37 | UART3 | Input | IO_RF1 | PuTTY receive |
 
 RA0 and RA2 are configured as analog pins. All UART and remaining GPIO pins are configured as digital signals.
 
-### MCC Pin Configuration Screenshot
+### Final MCC Pin Configuration Screenshot
 
-The following screenshot documents the original MCC pin configuration. The updated pin assignments are listed in the table above.
+The following screenshot documents the final MCC pin configuration for the PIC18F57Q43 microphone subsystem.
 
 ![MCC Pin Configuration](MCC_Pin_Configuration.png)
 
----
-
-## 7. Team Connector Configuration
-
-The microphone subsystem includes an eight-pin connector for interfacing with other team subsystems.
-
-| Connector Pin | Signal | Signal Type |
-|---|---|---|
-| 1 | DAC_OUT | Analog |
-| 2 | RA0_ADC | Analog |
-| 3 | UART_TX | Digital |
-| 4 | UART_RX | Digital |
-| 5 | INT_OUT | Digital |
-| 6 | BTN | Digital |
-| 7 | LED | Digital |
-| 8 | GND | Common ground |
-
-These assignments represent the designated connector signals. Final physical connections and team communication compatibility must be confirmed during team integration.
+*Figure 1. Final MPLAB Code Configurator pin assignments for the microphone subsystem.*
 
 ---
 
-## 8. Hardware Verification
+## 8. Team Connector Configuration
+
+The microphone subsystem includes an eight-pin connector, J3, for interfacing with other team subsystems.
+
+| Connector Pin | Signal | PIC Connection | Signal Type |
+|---|---|---|---|
+| 1 | DAC_OUT | RA2 | Analog output |
+| 2 | RA0_ADC | RA0 | Analog signal |
+| 3 | UART_TX | RC6 | Digital output |
+| 4 | UART_RX | RC7 | Digital input |
+| 5 | INT_OUT | RA1 | Digital output |
+| 6 | BTN | RD1 | Digital input |
+| 7 | LED | RD2 | Digital output |
+| 8 | GND | Common ground | Ground |
+
+All eight connector pins are electrically connected to their designated signals on the microphone subsystem.
+
+The final team communication uses UART1 to transmit the calculated sound level from the microphone subsystem to the speaker subsystem.
+
+The primary connections used during team integration were:
+
+- J3 Pin 3: UART_TX from RC6.
+- J3 Pin 8: Common ground.
+
+The UART communication was configured for 9600 baud, eight data bits, no parity, and one stop bit.
+
+Communication between the microphone subsystem and Stellan's speaker subsystem was successfully demonstrated during team integration.
+
+---
+
+## 9. Final Hardware Verification
 
 The custom microphone subsystem PCB was manufactured, assembled, programmed, and tested.
 
-The microcontroller verification firmware performs the following functions:
+The final microcontroller firmware performs the following functions:
 
 - Reads the amplified microphone signal using RA0.
 - Converts the 12-bit ADC reading to an 8-bit DAC value.
-- Reproduces the analog signal using the DAC.
-- Transmits microphone readings using UART1.
-- Provides ADC and DAC readings through PuTTY.
+- Reproduces the analog signal using DAC1.
+- Collects 2,000 ADC samples.
+- Determines the minimum and maximum ADC readings.
+- Calculates the peak-to-peak microphone signal amplitude.
+- Converts the amplitude into a sound level between 1 and 100.
+- Transmits the calculated sound level using UART1.
+- Provides debugging information through UART3 and PuTTY.
 - Controls the PCB red LED using the PCB pushbutton.
 - Controls the Nano LED using the Nano pushbutton.
 
-Individual subsystem hardware verification was demonstrated to the instructor.
+### Sound-Level Processing
 
-Final team communication and integration remain separate development activities.
+The peak-to-peak amplitude is calculated using:
+
+$$
+A_{PP}=ADC_{MAX}-ADC_{MIN}
+$$
+
+The calculated amplitude is then converted into a sound level between 1 and 100 for communication with the speaker subsystem.
+
+This allows the team system to receive a simplified representation of the detected sound rather than continuously processing raw ADC samples.
+
+### Final Team Integration
+
+The microphone subsystem was connected to Stellan's speaker subsystem during final team integration.
+
+The speaker subsystem receives information from both the microphone subsystem and Ramon's pressure-sensor subsystem.
+
+The microphone subsystem successfully transmitted sound-level information to the speaker subsystem using UART1.
+
+The final manufactured microphone subsystem completed individual hardware verification and successful team communication.
 
 [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)
 
 ---
 
-## Conclusion
+## 10. Final Component Selection Conclusions
 
 The final microphone subsystem uses an electret condenser microphone, Microchip MCP6004-I/P operational amplifier, STMicroelectronics L7805ABV voltage regulator, and Microchip PIC18F57Q43 Curiosity Nano.
 
@@ -361,7 +456,11 @@ The subsystem is powered by a model 0930 external 9 V DC wall adapter.
 
 The final component selection eliminates the need for a separate 3.3 V voltage regulator and simplifies PCB assembly.
 
-The manufactured subsystem has completed individual hardware verification. The remaining project activities involve final team communication and system integration.
+The selected components provide the sound detection, analog signal conditioning, power regulation, digital processing, and UART communication required by the team's interactive cat-toy project.
+
+The manufactured subsystem successfully completed individual hardware verification and communication with the speaker subsystem during final team integration.
+
+The final component selections were retained because they supported the required subsystem functionality and were successfully implemented in the manufactured PCB.
 
 ---
 
