@@ -57,7 +57,7 @@ the final electrical schematic.
 
 ## Team Block Diagram
 
-![Team 203 System Block Diagram](Team%20304.drawio.png)
+![Team 203 System Block Diagram](Team203Diagram.drawio.png)
 
 *Figure 2. Team 203 system-level block diagram developed during
 the project.*
@@ -335,7 +335,7 @@ The following files provide access to the block diagram
 images and supporting source documentation.
 
 - [Download Final Individual Block Diagram](Individual.drawio.png)
-- [Download Team Block Diagram](Team%20304.drawio.png)
+- [Download Team Block Diagram](Team203Diagram.drawio.png)
 - [Download Block Diagram Source Files (ZIP)](Block_Diagram_Source.zip)
 
 The source archive is provided to support future editing
