@@ -16,7 +16,7 @@ tags:
 
 ## Overview
 
-This page provides a centralized location for the engineering documentation, electrical design files, manufacturing files, microcontroller firmware, and supporting resources developed for the microphone subsystem of the automated cat-toy project.
+This page provides a centralized location for the engineering documentation, electrical design files, manufacturing files, microcontroller firmware, power budget calculations, and supporting resources developed for the microphone subsystem of the automated cat-toy project.
 
 These resources document the design, manufacturing, assembly, programming, hardware verification, and final team integration of the microphone subsystem.
 
@@ -30,6 +30,8 @@ These resources document the design, manufacturing, assembly, programming, hardw
 | KiCad Project | ZIP | Editable schematic and PCB design files |
 | Gerber Manufacturing Files | ZIP | PCB fabrication files |
 | PCB Layout | PDF | Top and bottom PCB copper layers |
+| Final Power Budget | XLSX | Final component current estimates and power calculations |
+| Preliminary Power Budget | XLSX | Original power budget and preliminary design estimates |
 | Final Microcontroller Project | ZIP | Final MPLAB X project and firmware |
 | Original Verification Project | ZIP | Earlier hardware verification firmware |
 | PCB Layout Images | PNG | Top and bottom PCB layouts |
@@ -95,11 +97,59 @@ The editable electrical schematic and PCB layout are included in the KiCad proje
 
 ## 4. Power Budget Resources
 
-The power budget documents the estimated current requirements of the microphone subsystem, external power supply capacity, voltage regulator power dissipation, and design margin.
+The power budget documents the estimated current requirements of the microphone subsystem, external power supply capacity, voltage regulator power dissipation, efficiency, and design margin.
 
 The calculations are based on estimated component current requirements rather than measured total subsystem current.
 
-[View Power Budget Documentation](../05-Power-Budget/Power-Budget.md)
+### Final Power Budget Spreadsheet
+
+The final Excel workbook retains the instructor-provided power budget template and includes an additional worksheet containing detailed component current estimates and formula-driven calculations.
+
+| Worksheet | Description |
+|---|---|
+| Power Budget | Updated instructor-provided power budget template |
+| Final Calculations | Detailed current, power, efficiency, and regulator dissipation calculations |
+
+### Final Power Budget Summary
+
+| Parameter | Estimated Value |
+|---|---:|
+| External input voltage | 9 V DC |
+| Regulated output voltage | 5 V DC |
+| Estimated component current | 155.5 mA |
+| Design margin | 25% |
+| Margin-adjusted load current | 194.375 mA |
+| Rounded design current | 195 mA |
+| Estimated adapter current | 204.375 mA |
+| Estimated regulated load power | 0.972 W |
+| Estimated DC input power | 1.839 W |
+| Estimated regulator dissipation, excluding quiescent current | 0.778 W |
+| Estimated regulator dissipation, including current allowance | 0.868 W |
+| Ideal regulator efficiency | 55.6% |
+| Estimated efficiency including current allowance | 52.8% |
+| External adapter rated current | 3 A |
+| Input fuse rating | 1 A |
+| Battery life | Not applicable |
+
+The final workbook supersedes the preliminary power budget for evaluating the manufactured microphone subsystem.
+
+**[Download Final Microphone Subsystem Power Budget (XLSX)](../05-Power-Budget/EGR304_JW_Power_Budget_FINAL.xlsx)**
+
+### Preliminary Power Budget Spreadsheet
+
+The original preliminary workbook is retained to document the initial design estimates and progression toward the final manufactured subsystem.
+
+[Download Original Preliminary Power Budget (XLSX)](../05-Power-Budget/EGR304_JW_Power_Budget_PRELIMINARY.xlsx)
+
+### Preliminary Power Budget Images
+
+- [Component Current Requirements and 5 V Rail](../05-Power-Budget/PowerBudget_A_B.png)
+- [Voltage Regulators and External Supply](../05-Power-Budget/PowerBudget_C_D.png)
+- [External Power Supply, Battery Life, and Notes](../05-Power-Budget/PowerBudget_D_E.png)
+
+### Power Budget Documentation
+
+[View Final Power Budget Documentation](../05-Power-Budget/Power-Budget.md)
 
 ---
 
@@ -151,6 +201,8 @@ The Gerber manufacturing archive includes:
 [View Final KiCad Design Rules Check](../06-PCB-Design/Screenshot%202026-12-07%20104011.png)
 
 The final Design Rules Check reported zero errors, zero design rule violations, zero unconnected items, and four schematic parity warnings.
+
+Five design rule tests were ignored in the reported DRC configuration.
 
 [View PCB Design Documentation](../06-PCB-Design/pcb-design.md)
 
@@ -216,6 +268,10 @@ The final firmware provides:
 - PCB pushbutton and red LED functionality.
 - Curiosity Nano pushbutton and yellow LED functionality.
 
+DAC1 remains configured for RA2 in the final firmware. However, RA2 is not electrically connected to J3 pin 1 on the manufactured PCB.
+
+The missing DAC connector connection does not affect the required UART1 communication with the speaker subsystem.
+
 [Download Final Microphone Subsystem MPLAB X Project (ZIP)](../07-Microcontroller-Code/EGR304_JW_Microphone_FINAL.zip)
 
 ### Original Hardware Verification Project
@@ -272,6 +328,7 @@ The physical hardware design is documented through the KiCad PCB project, PCB la
 | JLCDFM | PCB manufacturing file analysis |
 | GitHub | Project file storage and version control |
 | GitHub Pages | Engineering documentation website |
+| Microsoft Excel | Power budget documentation and calculations |
 
 ---
 
@@ -282,6 +339,9 @@ The physical hardware design is documented through the KiCad PCB project, PCB la
 | Electrical Schematic | Complete |
 | Component Selection | Complete |
 | Bill of Materials | Complete |
+| Final Power Budget | Complete |
+| Final Power Budget Excel Workbook | Complete |
+| Preliminary Power Budget Documentation | Archived |
 | KiCad Project | Complete |
 | Gerber Manufacturing Files | Complete |
 | PCB Layout Documentation | Complete |
@@ -298,9 +358,13 @@ The physical hardware design is documented through the KiCad PCB project, PCB la
 
 The resources provided on this page document the development of the microphone subsystem from preliminary design through manufacturing, assembly, firmware development, hardware verification, and final team integration.
 
-The electrical design files, manufacturing files, and final MPLAB X project provide the engineering resources necessary to review and continue development of the microphone subsystem.
+The electrical design files, manufacturing files, final power budget workbook, and final MPLAB X project provide the engineering resources necessary to review and continue development of the microphone subsystem.
 
-The original hardware verification firmware is retained separately from the final team integration firmware to document the development process.
+The original preliminary power budget and hardware verification firmware are retained separately from the final project files to document the development process.
+
+The final power budget calculations represent engineering estimates rather than measured operating current, regulator temperature, or power supply efficiency.
+
+The manufactured microphone subsystem successfully completed individual hardware verification and UART communication with the speaker subsystem during final team integration.
 
 ---
 
