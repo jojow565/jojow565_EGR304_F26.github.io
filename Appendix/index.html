@@ -1007,9 +1007,36 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#amplifier-gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      Amplifier Gain
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reference-voltage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reference Voltage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#potentiometer-connections" class="md-nav__link">
     <span class="md-ellipsis">
       Potentiometer Connections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#low-pass-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      Low-Pass Filter
     </span>
   </a>
   
@@ -1024,6 +1051,30 @@
   <a href="#microcontroller-pin-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       Microcontroller Pin Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Microcontroller Pin Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dac-connection-limitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      DAC Connection Limitation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pcb-interface-connector" class="md-nav__link">
+    <span class="md-ellipsis">
+      PCB Interface Connector
     </span>
   </a>
   
@@ -1048,28 +1099,19 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#supporting-documentation" class="md-nav__link">
+  <a href="#firmware-calculations" class="md-nav__link">
     <span class="md-ellipsis">
-      Supporting Documentation
+      Firmware Calculations
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Supporting Documentation">
+    <nav class="md-nav" aria-label="Firmware Calculations">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#microcontroller" class="md-nav__link">
+  <a href="#adc-to-dac-conversion" class="md-nav__link">
     <span class="md-ellipsis">
-      Microcontroller
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#operational-amplifier" class="md-nav__link">
-    <span class="md-ellipsis">
-      Operational Amplifier
+      ADC-to-DAC Conversion
     </span>
   </a>
   
@@ -1077,15 +1119,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#design-status" class="md-nav__link">
-    <span class="md-ellipsis">
-      Design Status
-    </span>
-  </a>
   
 </li>
       
@@ -1114,61 +1147,111 @@
 
 <h1 id="appendix-microphone-subsystem">Appendix — Microphone Subsystem</h1>
 <p><strong>EGR 304 | Team 203 | Joseph White</strong></p>
+<p><strong>Updated: December 7, 2026</strong></p>
+<p><strong>Status: Final Design</strong></p>
+<hr />
 <h2 id="overview">Overview</h2>
 <p>This appendix provides supporting technical information for the microphone detection subsystem of the automated cat-toy project.</p>
-<p>The subsystem uses the microphone supplied during EGR 304 laboratory exercises, an MCP6004 operational amplifier, and a PIC18F57Q43 Curiosity Nano microcontroller.</p>
+<p>The subsystem uses the microphone supplied during EGR 304 laboratory exercises, an MCP6004-I/P operational amplifier, and a PIC18F57Q43 Curiosity Nano microcontroller.</p>
+<p>The microphone subsystem was designed, manufactured, assembled, programmed, and tested during the Fall 2026 semester.</p>
+<p>The final subsystem successfully communicated relative sound-level information to the speaker subsystem during team integration.</p>
+<hr />
 <h2 id="main-components">Main Components</h2>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>Part Number</th>
+<th>Part Number or Identification</th>
 <th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Microcontroller</td>
-<td>PIC18F57Q43</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
 <td>Signal processing and communication</td>
 </tr>
 <tr>
 <td>Microphone</td>
-<td>Class-supplied two-wire microphone</td>
+<td>Class-supplied two-wire electret condenser microphone</td>
 <td>Acoustic detection</td>
 </tr>
 <tr>
 <td>Operational amplifier</td>
-<td>MCP6004</td>
+<td>Microchip MCP6004-I/P</td>
 <td>Microphone signal conditioning</td>
 </tr>
 <tr>
 <td>Potentiometer</td>
 <td>XCHC Electron 3296W-103</td>
-<td>Adjustable voltage reference</td>
+<td>Adjustable amplifier bias</td>
 </tr>
 <tr>
 <td>Voltage regulator</td>
-<td>LM7805</td>
+<td>STMicroelectronics L7805ABV</td>
 <td>Regulated 5 V supply</td>
+</tr>
+<tr>
+<td>External power supply</td>
+<td>Model 0930, 9 V DC, 3 A</td>
+<td>External subsystem power</td>
+</tr>
+<tr>
+<td>Input fuse</td>
+<td>Littelfuse 0217001.MXP</td>
+<td>Input overcurrent protection</td>
 </tr>
 <tr>
 <td>Pushbutton</td>
 <td>Momentary switch</td>
-<td>User input</td>
+<td>User input and hardware debugging</td>
 </tr>
 <tr>
-<td>Indicator LED</td>
+<td>Green LED</td>
+<td>Generic indicator LED</td>
+<td>Power indication</td>
+</tr>
+<tr>
 <td>Red LED</td>
-<td>Visual status indication</td>
+<td>Generic indicator LED</td>
+<td>Pushbutton and hardware verification</td>
+</tr>
+<tr>
+<td>Team interface connector</td>
+<td>8-pin, 2.54 mm header</td>
+<td>External signal and communication connections</td>
 </tr>
 </tbody>
 </table>
+<p>Additional component information is available in the Component Selection and Bill of Materials documentation.</p>
+<hr />
 <h2 id="microphone-signal-conditioning">Microphone Signal Conditioning</h2>
-<p>The microphone detects acoustic signals and provides an electrical signal to the MCP6004 operational amplifier.</p>
-<p>The amplifier conditions the microphone signal before it reaches the microcontroller's analog-to-digital converter (ADC).</p>
-<p>A 10 kΩ multiturn potentiometer provides an adjustable reference voltage for the amplifier.</p>
-<p>The potentiometer is adjusted to approximately 2.5 V to establish the desired reference level.</p>
+<p>The class-supplied electret microphone detects acoustic signals and converts them into electrical signals.</p>
+<p>The microphone receives bias current through a 2.2 kΩ resistor.</p>
+<p>A coupling capacitor removes the microphone's DC component before the signal enters the amplifier circuit.</p>
+<p>The MCP6004-I/P operational amplifier amplifies and conditions the microphone signal before it reaches the microcontroller's analog-to-digital converter.</p>
+<h3 id="amplifier-gain">Amplifier Gain</h3>
+<p>The nominal inverting amplifier gain is established by the 100 kΩ feedback resistor R8 and the 1 kΩ input resistor R5.</p>
+<div class="arithmatex">\[
+A_v=-\frac{R_8}{R_5}
+\]</div>
+<div class="arithmatex">\[
+A_v=-\frac{100000}{1000}
+\]</div>
+<div class="arithmatex">\[
+A_v=-100
+\]</div>
+<p>The calculated gain represents the nominal resistor-based amplifier gain.</p>
+<p>Actual signal amplification is affected by the amplifier operating point, frequency response, supply voltage, and output limitations.</p>
+<h3 id="reference-voltage">Reference Voltage</h3>
+<p>The reference voltage divider uses two 100 Ω resistors to establish a nominal midpoint voltage.</p>
+<div class="arithmatex">\[
+V_{ref}=5\left(\frac{100}{100+100}\right)
+\]</div>
+<div class="arithmatex">\[
+V_{ref}=2.5\text{ V}
+\]</div>
+<p>The 10 kΩ multiturn potentiometer RV1 provides adjustment of the amplifier operating point.</p>
 <h3 id="potentiometer-connections">Potentiometer Connections</h3>
 <table>
 <thead>
@@ -1183,8 +1266,8 @@
 <td>+5 V</td>
 </tr>
 <tr>
-<td>Pin 2 (Wiper)</td>
-<td>MCP6004 reference input</td>
+<td>Pin 2 — Wiper</td>
+<td>Adjustable amplifier reference</td>
 </tr>
 <tr>
 <td>Pin 3</td>
@@ -1192,78 +1275,280 @@
 </tr>
 </tbody>
 </table>
+<h3 id="low-pass-filter">Low-Pass Filter</h3>
+<p>The output filter uses resistor R9 and capacitor C5.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R9</td>
+<td style="text-align: right;">220 Ω</td>
+</tr>
+<tr>
+<td>C5</td>
+<td style="text-align: right;">0.22 µF</td>
+</tr>
+</tbody>
+</table>
+<p>The nominal cutoff frequency is:</p>
+<div class="arithmatex">\[
+f_c=\frac{1}{2\pi RC}
+\]</div>
+<div class="arithmatex">\[
+f_c=\frac{1}{2\pi(220)(0.22\times10^{-6})}
+\]</div>
+<div class="arithmatex">\[
+f_c\approx3288\text{ Hz}
+\]</div>
+<p>The filter provides analog signal conditioning before ADC sampling.</p>
+<hr />
 <h2 id="microcontroller-pin-configuration">Microcontroller Pin Configuration</h2>
+<p>The PIC18F57Q43 Curiosity Nano was configured using MPLAB Code Configurator.</p>
 <table>
 <thead>
 <tr>
 <th>PIC Pin</th>
+<th style="text-align: right;">Package Pin</th>
 <th>Function</th>
-<th>Purpose</th>
+<th>Final Application</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>RA0</td>
+<td style="text-align: right;">21</td>
 <td>ADC input</td>
 <td>Conditioned microphone signal</td>
 </tr>
 <tr>
 <td>RA1</td>
+<td style="text-align: right;">22</td>
 <td>GPIO output</td>
-<td>INT_OUT</td>
+<td>INT_OUT, initialized LOW and unused during final operation</td>
 </tr>
 <tr>
 <td>RA2</td>
+<td style="text-align: right;">23</td>
 <td>DAC output</td>
-<td>Analog output</td>
+<td>Configured DAC peripheral output</td>
+</tr>
+<tr>
+<td>RB4</td>
+<td style="text-align: right;">16</td>
+<td>GPIO input</td>
+<td>Curiosity Nano onboard pushbutton</td>
+</tr>
+<tr>
+<td>RB7</td>
+<td style="text-align: right;">19</td>
+<td>UART2 RX</td>
+<td>Configured but not required for final team communication</td>
 </tr>
 <tr>
 <td>RC6</td>
-<td>UART TX</td>
-<td>Serial transmission</td>
+<td style="text-align: right;">48</td>
+<td>UART1 TX</td>
+<td>Sound-level transmission to speaker subsystem</td>
 </tr>
 <tr>
 <td>RC7</td>
-<td>UART RX</td>
-<td>Serial reception</td>
+<td style="text-align: right;">1</td>
+<td>UART1 RX</td>
+<td>Available UART1 receive connection</td>
 </tr>
 <tr>
 <td>RD1</td>
+<td style="text-align: right;">43</td>
 <td>GPIO input</td>
-<td>Pushbutton</td>
+<td>PCB pushbutton</td>
 </tr>
 <tr>
 <td>RD2</td>
+<td style="text-align: right;">44</td>
 <td>GPIO output</td>
-<td>Red LED</td>
+<td>PCB red LED</td>
+</tr>
+<tr>
+<td>RF0</td>
+<td style="text-align: right;">36</td>
+<td>UART3 TX</td>
+<td>PuTTY debugging transmission</td>
+</tr>
+<tr>
+<td>RF1</td>
+<td style="text-align: right;">37</td>
+<td>UART3 RX</td>
+<td>Debugging receive connection</td>
+</tr>
+<tr>
+<td>RF3</td>
+<td style="text-align: right;">39</td>
+<td>GPIO output</td>
+<td>Curiosity Nano onboard yellow LED</td>
 </tr>
 </tbody>
 </table>
+<p>The package pin numbers identify the PIC18F57Q43 microcontroller pins rather than the Curiosity Nano development board header positions.</p>
+<h3 id="dac-connection-limitation">DAC Connection Limitation</h3>
+<p>The final firmware configures DAC1 for analog output on RA2.</p>
+<p>However, the manufactured PCB does not electrically connect RA2 to J3 pin 1, even though the connector pin is labeled DAC_OUT.</p>
+<p>The DAC peripheral remains configured in the final firmware.</p>
+<p>This connector limitation does not affect the required UART1 communication with the speaker subsystem.</p>
+<p>Completing the DAC connection is a proposed Hardware V2.0 improvement.</p>
+<hr />
+<h2 id="pcb-interface-connector">PCB Interface Connector</h2>
+<p>Connector J3 provides external access to the microphone subsystem signals.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">J3 Pin</th>
+<th>Signal Label</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>DAC_OUT</td>
+<td>Not connected to RA2 on the manufactured PCB</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>RA0_ADC</td>
+<td>RA0 conditioned microphone signal</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>UART_TX</td>
+<td>RC6 UART1 TX</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>UART_RX</td>
+<td>RC7 UART1 RX</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>INT_OUT</td>
+<td>RA1 GPIO output</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>BTN</td>
+<td>RD1 PCB pushbutton signal</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>LED</td>
+<td>RD2 PCB red LED signal</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Earth</td>
+<td>Common ground</td>
+</tr>
+</tbody>
+</table>
+<p>The final team communication interface uses J3 pin 3 for UART transmission and J3 pin 8 for the shared ground reference.</p>
+<hr />
 <h2 id="power-system">Power System</h2>
-<p>The subsystem uses an external 9–12 V DC supply.</p>
-<p>An LM7805 linear voltage regulator provides a regulated 5 V supply for the circuit.</p>
-<p>The design uses a single regulated 5 V power rail.</p>
-<p>The 10 kΩ potentiometer establishes an adjustable reference voltage of approximately 2.5 V for the amplifier.</p>
-<p>No additional 3.3 V regulator is required for the selected design.</p>
+<p>The final manufactured microphone subsystem uses a model 0930 external AC/DC wall adapter.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input supply voltage</td>
+<td>9 V DC</td>
+</tr>
+<tr>
+<td>Adapter rated output current</td>
+<td>3 A</td>
+</tr>
+<tr>
+<td>Voltage regulator</td>
+<td>STMicroelectronics L7805ABV</td>
+</tr>
+<tr>
+<td>Nominal regulated voltage</td>
+<td>5 V</td>
+</tr>
+<tr>
+<td>Input fuse</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>Estimated component current</td>
+<td>155.5 mA</td>
+</tr>
+<tr>
+<td>Design current margin</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>Margin-adjusted regulated current</td>
+<td>194.375 mA</td>
+</tr>
+<tr>
+<td>Rounded design current</td>
+<td>195 mA</td>
+</tr>
+<tr>
+<td>Estimated adapter current</td>
+<td>204.375 mA</td>
+</tr>
+</tbody>
+</table>
+<p>The design uses a single nominal regulated 5 V power rail.</p>
+<p>The selected 9 V input reduces the calculated linear regulator heat dissipation compared with a 12 V input.</p>
+<p>The estimated regulator power dissipation, excluding quiescent current, is:</p>
+<div class="arithmatex">\[
+P_D=(9-5)(0.194375)
+\]</div>
+<div class="arithmatex">\[
+P_D=0.7775\text{ W}
+\]</div>
+<p>The power budget values represent engineering estimates rather than measured operating currents or regulator temperatures.</p>
+<p>No separate external 3.3 V regulator is required for the manufactured subsystem design.</p>
+<hr />
 <h2 id="signal-flow">Signal Flow</h2>
+<p>The final microphone subsystem operates according to the following sequence:</p>
 <ol>
-<li>The class-supplied microphone detects sound.</li>
+<li>The electret microphone detects acoustic signals.</li>
+<li>The microphone bias and coupling circuits prepare the signal for amplification.</li>
 <li>The MCP6004 amplifies and conditions the microphone signal.</li>
-<li>The 10 kΩ potentiometer establishes the amplifier reference voltage.</li>
-<li>The conditioned signal enters the PIC18F57Q43 through RA0.</li>
-<li>The microcontroller processes the ADC readings.</li>
-<li>UART1 provides communication with the other team subsystems.</li>
+<li>The reference voltage and potentiometer establish the amplifier operating point.</li>
+<li>The output filter conditions the signal before ADC sampling.</li>
+<li>The conditioned microphone signal enters the PIC18F57Q43 through RA0.</li>
+<li>The microcontroller performs 12-bit ADC conversions.</li>
+<li>The firmware collects 2,000 ADC samples.</li>
+<li>The firmware tracks the minimum and maximum ADC readings.</li>
+<li>The firmware calculates the peak-to-peak amplitude.</li>
+<li>The amplitude is converted into a relative sound level between 1 and 100.</li>
+<li>UART1 transmits the calculated sound level to the speaker subsystem.</li>
+<li>UART3 provides diagnostic information through PuTTY.</li>
 </ol>
-<h2 id="supporting-documentation">Supporting Documentation</h2>
-<h3 id="microcontroller">Microcontroller</h3>
-<p><a href="https://www.microchip.com/en-us/product/PIC18F57Q43">PIC18F57Q43 Documentation</a></p>
-<h3 id="operational-amplifier">Operational Amplifier</h3>
-<p><a href="https://www.microchip.com/en-us/product/MCP6004">MCP6004 Documentation</a></p>
-<h2 id="design-status">Design Status</h2>
-<p>The microphone subsystem is currently in the external design review stage.</p>
-<p>The design uses the class-supplied microphone, MCP6004 signal-conditioning circuit, adjustable 10 kΩ potentiometer reference, and regulated 5 V power supply.</p>
-<p>Final circuit operation will be verified during hardware testing.
-```</p>
+<hr />
+<h2 id="firmware-calculations">Firmware Calculations</h2>
+<h3 id="adc-to-dac-conversion">ADC-to-DAC Conversion</h3>
+<p>The 12-bit ADC result is converted into an 8-bit DAC value using a four-bit right shift.</p>
+<div class="arithmatex">\[
+DAC=\frac{ADC}{16}
+\]</div>
+<p>Integer truncation is applied by the firmware.</p>
+<p>The corresponding C code is:</p>
+<p>```c
+analog_out = analog_in &gt;&gt; 4;
+DAC1_SetOutput(analog_out);</p>
 
 
 
