@@ -175,7 +175,7 @@ UART3 provides serial debugging through PuTTY.
 | Signal | PIC Pin | Function |
 |---|---|---|
 | RA0_ADC | RA0 | Analog microphone input |
-| DAC_OUT | RA2 | Analog DAC output |
+| DAC_OUT (intended) | RA2 | Configured analog DAC output; not routed to J3 |
 | INT_OUT | RA1 | Additional digital output |
 | UART_TX | RC6 | UART1 team transmit |
 | UART_RX | RC7 | UART1 team receive |
@@ -188,7 +188,9 @@ UART3 provides serial debugging through PuTTY.
 | UART3_RX | RF1 | PuTTY serial receive |
 | GND | GND | Common ground |
 
-The microcontroller configuration supports microphone signal acquisition, analog output, serial communication, and independent operation of the PCB and Nano pushbuttons and LEDs.
+The microcontroller configuration supports microphone signal acquisition, DAC conversion, serial communication, and independent operation of the PCB and Nano pushbuttons and LEDs.
+
+DAC1 is configured to output through RA2. However, the manufactured PCB does not contain an electrical connection between RA2 and J3 pin 1.
 
 UART2 is configured in MCC but is not required for the final microphone-to-speaker communication.
 
@@ -231,22 +233,32 @@ KiCad footprint:
 
 ### Team Interface Connector
 
-Connector J3 is an eight-pin, 2.54 mm header that provides access to the microphone subsystem's analog signals, digital signals, UART communication, and common ground.
+Connector J3 is an eight-pin, 2.54 mm header intended to provide access to the microphone subsystem's analog signals, digital signals, UART communication, and common ground.
 
-| J3 Pin | Signal | PIC Connection | Function |
-|---|---|---|---|
-| 1 | DAC_OUT | RA2 | Analog DAC output |
-| 2 | RA0_ADC | RA0 | Conditioned microphone signal |
-| 3 | UART_TX | RC6 | UART1 transmit |
-| 4 | UART_RX | RC7 | UART1 receive |
-| 5 | INT_OUT | RA1 | Additional digital output |
-| 6 | BTN | RD1 | PCB pushbutton signal |
-| 7 | LED | RD2 | PCB red LED signal |
-| 8 | GND | Common ground | Ground reference |
+The following table documents the intended connector assignments and the connections implemented on the manufactured PCB.
+
+| J3 Pin | Signal Label | Intended PIC Connection | Function | Manufactured PCB Connection |
+|---|---|---|---|---|
+| 1 | DAC_OUT | RA2 | Analog DAC output | Not connected to RA2 |
+| 2 | RA0_ADC | RA0 | Conditioned microphone signal | Connected |
+| 3 | UART_TX | RC6 | UART1 transmit | Connected |
+| 4 | UART_RX | RC7 | UART1 receive | Connected |
+| 5 | INT_OUT | RA1 | Additional digital output | Connected |
+| 6 | BTN | RD1 | PCB pushbutton signal | Connected |
+| 7 | LED | RD2 | PCB red LED signal | Connected |
+| 8 | GND | Common ground | Ground reference | Connected |
+
+J3 pin 1 is labeled DAC_OUT in the electrical schematic. However, RA2 is not electrically connected to this connector pin on the manufactured PCB.
+
+The remaining seven connector pins are connected to their designated signals according to the manufactured schematic.
 
 The final team communication uses J3 pin 3 for UART transmission and J3 pin 8 for the common ground connection.
 
-The remaining connector pins provide access to the other signals implemented in the electrical schematic.
+The missing DAC connection does not affect the required UART-based team communication.
+
+Completing the RA2 connection to J3 pin 1 is documented as a proposed Hardware V2.0 improvement.
+
+[Hardware V2.0 Recommendations](../08-Hardware-V2/hardware-v2.md)
 
 ---
 
@@ -318,7 +330,7 @@ The final firmware supports:
 
 - Microphone ADC acquisition on RA0.
 - Conversion of 12-bit ADC data to an 8-bit DAC value.
-- Analog DAC output on RA2.
+- Updating the DAC1 peripheral configured for RA2.
 - Collection of 2,000 ADC samples.
 - Calculation of minimum and maximum ADC values.
 - Calculation of peak-to-peak signal amplitude.
@@ -327,6 +339,8 @@ The final firmware supports:
 - UART3 serial debugging through PuTTY.
 - PCB pushbutton and red LED operation.
 - Nano pushbutton and yellow LED operation.
+
+The DAC peripheral remains configured in the firmware, but the analog DAC signal is not routed to J3 pin 1 on the manufactured PCB.
 
 Individual subsystem hardware verification was demonstrated to the instructor on November 25, 2026.
 
@@ -350,10 +364,13 @@ The UART communication settings are:
 | Connector | J3 |
 | Transmit connection | J3 pin 3 |
 | Ground connection | J3 pin 8 |
+| Transmitted sound-level range | 1–100 |
 
 The speaker subsystem successfully received the sound-level information transmitted by the microphone subsystem.
 
 The final hardware and firmware supported the required microphone-to-speaker communication for the team's interactive cat-toy project.
+
+The DAC connection was not required for successful final team integration.
 
 [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)
 
@@ -373,6 +390,8 @@ The components documented in this bill of materials support the required sound d
 
 The exact manufacturer and model of the existing electret microphone remain unidentified.
 
+The missing connection between RA2 and J3 pin 1 is documented as a limitation of the original manufactured design and a proposed improvement for Hardware V2.0.
+
 The final bill of materials documents the implemented microphone subsystem rather than the original preliminary component selections.
 
 ---
@@ -385,3 +404,5 @@ The final bill of materials documents the implemented microphone subsystem rathe
 - [Power Budget](../05-Power-Budget/Power-Budget.md)
 - [PCB Design](../06-PCB-Design/pcb-design.md)
 - [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)
+- [Hardware V2.0](../08-Hardware-V2/hardware-v2.md)
+- [Resources](../09-Resources/resources.md)
