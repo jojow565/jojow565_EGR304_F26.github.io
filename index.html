@@ -27,7 +27,7 @@
 
     
       
-        <title>EGR 304 Joseph White Data Sheet</title>
+        <title>EGR 304 — Embedded Systems Design - EGR 304 Joseph White Data Sheet</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Home
+              EGR 304 — Embedded Systems Design
             
           </span>
         </div>
@@ -993,6 +993,7 @@
 <h3 id="microphone-detection-subsystem">Microphone Detection Subsystem</h3>
 <p><strong>Team 203 | Fall 2026</strong></p>
 <p><strong>Final Design Report</strong></p>
+<p><strong>Updated: December 7, 2026</strong></p>
 <hr />
 <h2 id="introduction">Introduction</h2>
 <p>This individual engineering datasheet documents my design,
@@ -1001,29 +1002,136 @@ Embedded Systems Design at Arizona State University.</p>
 <p>My assigned subsystem detects and conditions acoustic signals
 using a microphone and analog circuitry. The conditioned signal
 is processed by a PIC18F57Q43 microcontroller and transmitted
-to another subsystem for team system operation.</p>
+to the speaker subsystem for team system operation.</p>
 <p>This website serves as the final engineering documentation
 for my subsystem, including design decisions, component
 selections, electrical schematics, PCB development, power
-calculations, firmware, and system verification.</p>
+calculations, firmware, system verification, and recommendations
+for future hardware improvements.</p>
+<hr />
+<h2 id="final-manufactured-subsystem">Final Manufactured Subsystem</h2>
+<p><img alt="Completed Microphone Subsystem PCB" src="06-PCB-Design/PCB_Assembled_Front.webp" /></p>
+<p><em>Figure 1. Final manufactured and assembled Team 203 microphone subsystem PCB.</em></p>
+<p>The microphone subsystem was designed using KiCad,
+manufactured as a two-layer printed circuit board,
+assembled, programmed, and tested during the Fall 2026
+semester.</p>
+<p>The completed subsystem successfully transmitted relative
+sound-level information to the speaker subsystem during
+final team integration.</p>
+<hr />
 <h2 id="project-overview">Project Overview</h2>
 <p>The microphone detection subsystem was developed as part of
-Team 203's automated cat toy project. The purpose of the
+Team 203's automated cat-toy project. The purpose of the
 subsystem is to detect sound, determine its relative amplitude,
 and communicate that information to the receiving subsystem.</p>
 <p>The final subsystem includes:</p>
 <ul>
-<li>A microphone for converting sound into an electrical signal.</li>
-<li>An MCP6004 operational amplifier for signal amplification
-  and conditioning.</li>
+<li>A class-supplied two-wire electret condenser microphone
+  for converting sound into an electrical signal.</li>
+<li>A Microchip MCP6004-I/P operational amplifier for signal
+  amplification and conditioning.</li>
 <li>Resistors and capacitors for signal filtering and biasing.</li>
 <li>A PIC18F57Q43 Curiosity Nano for signal processing.</li>
-<li>An LM7805 voltage regulator providing a regulated 5 V supply.</li>
-<li>A 10 kΩ potentiometer for adjusting the analog circuit.</li>
-<li>A custom two-layer printed circuit board (PCB).</li>
+<li>An STMicroelectronics L7805ABV voltage regulator providing
+  a nominal regulated 5 V supply.</li>
+<li>A 10 kΩ XCHC Electron 3296W-103 potentiometer for adjusting
+  the analog circuit operating point.</li>
+<li>A model 0930 external 9 V DC, 3 A power adapter.</li>
+<li>A 1 A input protection fuse.</li>
+<li>A custom two-layer printed circuit board.</li>
+<li>An eight-pin external interface connector.</li>
 <li>UART communication for transmitting microphone data.</li>
 <li>Pushbuttons and LEDs for hardware testing and debugging.</li>
 </ul>
+<h3 id="final-subsystem-specifications">Final Subsystem Specifications</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Final Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+</tr>
+<tr>
+<td>Operational amplifier</td>
+<td>MCP6004-I/P</td>
+</tr>
+<tr>
+<td>Voltage regulator</td>
+<td>L7805ABV</td>
+</tr>
+<tr>
+<td>External power supply</td>
+<td>9 V DC, 3 A</td>
+</tr>
+<tr>
+<td>Nominal regulated supply</td>
+<td>5 V DC</td>
+</tr>
+<tr>
+<td>Input protection fuse</td>
+<td>1 A</td>
+</tr>
+<tr>
+<td>PCB construction</td>
+<td>Two-layer FR-4</td>
+</tr>
+<tr>
+<td>ADC resolution</td>
+<td>12 bits</td>
+</tr>
+<tr>
+<td>DAC resolution</td>
+<td>8 bits</td>
+</tr>
+<tr>
+<td>ADC samples per processing window</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td>Relative sound-level range</td>
+<td>1–100</td>
+</tr>
+<tr>
+<td>Team communication</td>
+<td>UART1</td>
+</tr>
+<tr>
+<td>Diagnostic communication</td>
+<td>UART3</td>
+</tr>
+<tr>
+<td>UART baud rate</td>
+<td>9600</td>
+</tr>
+<tr>
+<td>UART configuration</td>
+<td>8N1</td>
+</tr>
+<tr>
+<td>Team message format</td>
+<td>Single unsigned numeric byte</td>
+</tr>
+<tr>
+<td>Estimated regulated design current</td>
+<td>194.375 mA</td>
+</tr>
+<tr>
+<td>Hardware verification</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Team communication</td>
+<td>Complete</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="my-individual-contribution">My Individual Contribution</h2>
 <p>My responsibilities for the microphone subsystem included:</p>
 <ul>
@@ -1034,96 +1142,417 @@ and communicate that information to the receiving subsystem.</p>
 <li>Developing the subsystem power budget.</li>
 <li>Designing and preparing the PCB for manufacturing.</li>
 <li>Performing design rule checks and manufacturing verification.</li>
+<li>Evaluating manufacturing files using JLCDFM.</li>
 <li>Soldering and testing the manufactured PCB.</li>
 <li>Developing microcontroller firmware using MPLAB X and MCC.</li>
 <li>Implementing ADC, DAC, and UART functionality.</li>
 <li>Verifying microphone operation using PuTTY.</li>
 <li>Establishing UART communication with Stellan's subsystem.</li>
 <li>Participating in team system integration and verification.</li>
+<li>Identifying potential Hardware V2.0 improvements.</li>
 <li>Maintaining engineering documentation throughout the semester.</li>
 </ul>
+<hr />
+<h2 id="team-system-architecture">Team System Architecture</h2>
+<p>Team 203's automated cat-toy system consists of three
+interconnected subsystems.</p>
+<table>
+<thead>
+<tr>
+<th>Team Member</th>
+<th>Subsystem</th>
+<th>Primary Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joseph White</td>
+<td>Microphone subsystem</td>
+<td>Detects sound and transmits relative sound-level information</td>
+</tr>
+<tr>
+<td>Stellan</td>
+<td>Speaker subsystem</td>
+<td>Receives subsystem information, controls speaker operation, and communicates motor control information</td>
+</tr>
+<tr>
+<td>Ramon</td>
+<td>Motor and pressure sensor subsystem</td>
+<td>Detects pressure and controls motor operation</td>
+</tr>
+</tbody>
+</table>
+<p>The microphone subsystem communicates relative sound-level
+information to Stellan's subsystem through UART1.</p>
+<p>Stellan's subsystem receives information from the microphone
+and pressure sensor subsystems and coordinates speaker and
+motor control functions.</p>
+<p>This architecture allows the individual subsystems to perform
+their assigned functions while exchanging information required
+for team system operation.</p>
+<p>Additional information is provided in the
+<a href="01-Block-Diagram/Block-Diagram/">Block Diagram documentation</a>.</p>
+<hr />
 <h2 id="system-operation">System Operation</h2>
-<p>The final signal path is:</p>
+<p>The final microphone signal path is:</p>
 <p><strong>Acoustic Input → Microphone → Analog Signal Conditioning →
-ADC → Digital Signal Processing → UART → Receiving Subsystem</strong></p>
+ADC → Digital Signal Processing → UART1 → Speaker Subsystem</strong></p>
 <p>The microphone produces an electrical signal corresponding
-to incoming sound. The MCP6004 operational amplifier circuit
+to incoming sound. The MCP6004-I/P operational amplifier circuit
 conditions the signal before it reaches the microcontroller.</p>
 <p>The PIC18F57Q43 converts the conditioned analog signal into
 a 12-bit digital value using its analog-to-digital converter
 (ADC).</p>
-<p>The firmware collects 2000 samples and calculates the
+<p>The firmware collects 2,000 samples and calculates the
 peak-to-peak amplitude by subtracting the minimum ADC
 reading from the maximum ADC reading.</p>
+<div class="arithmatex">\[
+Amplitude=ADC_{max}-ADC_{min}
+\]</div>
 <p>The calculated amplitude is converted into a relative sound
-level ranging from 1 to 100. This value represents the
-relative intensity of the detected sound rather than a
-calibrated sound pressure level in decibels.</p>
+level ranging from 1 to 100.</p>
+<div class="arithmatex">\[
+SoundLevel=1+\left\lfloor
+\frac{Amplitude\times99}{4095}
+\right\rfloor
+\]</div>
+<p>This value represents the relative intensity of the detected
+sound rather than a calibrated sound pressure level in
+decibels.</p>
 <p>UART1 transmits the calculated sound level to Stellan's
-subsystem at 9600 baud. UART3 is used to display diagnostic
-information in PuTTY, allowing the microphone readings and
-calculated sound levels to be monitored during testing.</p>
-<p>The digital-to-analog converter (DAC) provides an analog
-output for signal testing.</p>
+subsystem at 9600 baud.</p>
+<p>The sound level is transmitted as a single unsigned numeric
+byte rather than an ASCII text string.</p>
+<p>UART3 is used to display diagnostic information in PuTTY,
+allowing microphone readings and calculated sound levels
+to be monitored during testing.</p>
+<p>The digital-to-analog converter (DAC) remains configured
+for 8-bit analog output on RA2.</p>
+<p>However, RA2 is not electrically connected to J3 pin 1 on
+the manufactured PCB. This connector limitation does not
+affect the required UART1 team communication functionality.</p>
+<p>Completing the DAC output connection is documented as a
+proposed Hardware V2.0 improvement.</p>
+<hr />
+<h2 id="power-architecture">Power Architecture</h2>
+<p>The microphone subsystem uses the following power architecture:</p>
+<p><strong>9 V DC Wall Adapter → Barrel Jack J1 → 1 A Fuse →
+L7805ABV Voltage Regulator → Nominal 5 V Supply</strong></p>
+<p>The regulated supply powers the microcontroller,
+operational amplifier, microphone bias circuit, reference
+voltage circuit, potentiometer, and indicator LEDs.</p>
+<h3 id="final-power-budget-summary">Final Power Budget Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Estimated Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estimated component current</td>
+<td style="text-align: right;">155.5 mA</td>
+</tr>
+<tr>
+<td>Design current margin</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>Margin-adjusted regulated current</td>
+<td style="text-align: right;">194.375 mA</td>
+</tr>
+<tr>
+<td>Rounded design current</td>
+<td style="text-align: right;">195 mA</td>
+</tr>
+<tr>
+<td>Estimated adapter current</td>
+<td style="text-align: right;">204.375 mA</td>
+</tr>
+<tr>
+<td>Estimated regulated load power</td>
+<td style="text-align: right;">0.972 W</td>
+</tr>
+<tr>
+<td>Estimated DC input power</td>
+<td style="text-align: right;">1.839 W</td>
+</tr>
+<tr>
+<td>Estimated regulator dissipation, excluding quiescent current</td>
+<td style="text-align: right;">0.778 W</td>
+</tr>
+</tbody>
+</table>
+<p>The selected external power supply provides sufficient
+nominal current capacity for the estimated microphone
+subsystem requirements.</p>
+<p>These values represent engineering estimates rather than
+measured operating currents or regulator temperatures.</p>
+<p>Detailed calculations are available in the
+<a href="05-Power-Budget/Power-Budget/">Power Budget documentation</a>.</p>
+<hr />
 <h2 id="system-integration-and-verification">System Integration and Verification</h2>
 <p>The microphone subsystem was tested individually before
 being connected to the other team subsystems.</p>
+<p>Individual hardware verification was demonstrated to the
+instructor on November 25, 2026.</p>
 <p>PuTTY was used to monitor ADC readings, DAC values,
 minimum and maximum ADC readings, peak-to-peak amplitude,
 and calculated sound levels.</p>
 <p>Testing demonstrated that the calculated sound level
 increased in response to louder acoustic inputs and
 decreased when the surrounding environment became quieter.</p>
+<h3 id="example-microphone-test-results">Example Microphone Test Results</h3>
+<table>
+<thead>
+<tr>
+<th>Acoustic Condition</th>
+<th style="text-align: right;">Peak-to-Peak ADC Amplitude</th>
+<th style="text-align: right;">Relative Sound Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quieter environment</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Louder acoustic input</td>
+<td style="text-align: right;">638</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table>
+<p>These examples demonstrate the relative response of the
+microphone subsystem to changes in acoustic input.</p>
+<p>The results do not represent calibrated sound pressure
+measurements.</p>
+<h3 id="team-communication-verification">Team Communication Verification</h3>
 <p>UART communication was successfully established between
 the microphone subsystem and Stellan's subsystem using
 a baud rate of 9600.</p>
-<p>The receiving subsystem successfully received the
-numerical sound level transmitted by the microphone
-subsystem.</p>
+<p>The receiving subsystem successfully received the numerical
+sound level transmitted by the microphone subsystem.</p>
 <p>The completed microphone subsystem was successfully
 integrated and tested as part of Team 203's automated
-cat toy system.</p>
+cat-toy system.</p>
+<h3 id="hardware-verification-summary">Hardware Verification Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microphone signal acquisition</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Analog signal conditioning</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>ADC signal acquisition</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>DAC peripheral operation</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>DAC output connection to J3 pin 1</td>
+<td>Not connected on manufactured PCB</td>
+</tr>
+<tr>
+<td>PCB pushbutton and red LED</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Curiosity Nano pushbutton and yellow LED</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Peak-to-peak amplitude calculation</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Relative sound-level calculation</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>UART3 PuTTY diagnostic communication</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>UART1 communication with Stellan's subsystem</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Individual hardware verification</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Final team communication</td>
+<td>Complete</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hardware-v20-recommendations">Hardware V2.0 Recommendations</h2>
+<p>The design, manufacturing, assembly, and testing process
+identified several opportunities for future hardware
+improvements.</p>
+<p>The proposed improvements include:</p>
+<ul>
+<li>Completing the DAC output connection from RA2 to J3 pin 1.</li>
+<li>Evaluating a more efficient voltage regulation circuit.</li>
+<li>Separating microphone gain and bias adjustments.</li>
+<li>Improving analog signal quality and filtering.</li>
+<li>Improving PCB layout, labeling, and assembly accessibility.</li>
+<li>Improving schematic and PCB design verification.</li>
+</ul>
+<p>These recommendations represent proposed future changes
+and have not been manufactured or tested.</p>
+<p><a href="08-Hardware-V2/hardware-v2/">View Hardware V2.0 Documentation</a></p>
+<hr />
 <h2 id="project-documentation">Project Documentation</h2>
 <p>The following sections contain the supporting engineering
-documentation for the final subsystem design:</p>
-<ul>
-<li><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
-<li><a href="02-Component-Selection/Component-Selection/">Component Selection</a></li>
-<li><a href="03-BOM/BOM/">Bill of Materials</a></li>
-<li><a href="04-Schematic/schematic/">Schematic Design</a></li>
-<li><a href="05-Power-Budget/Power-Budget/">Power Budget</a></li>
-<li><a href="06-PCB-Design/pcb-design/">PCB Design</a></li>
-<li><a href="07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
-</ul>
+documentation for the final subsystem design.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01-Block-Diagram/Block-Diagram/">01 — Block Diagram</a></td>
+<td>Individual subsystem architecture and team communication</td>
+</tr>
+<tr>
+<td><a href="02-Component-Selection/Component-Selection/">02 — Component Selection</a></td>
+<td>Component specifications and engineering selection decisions</td>
+</tr>
+<tr>
+<td><a href="03-BOM/BOM/">03 — Bill of Materials</a></td>
+<td>Final components and purchasing information</td>
+</tr>
+<tr>
+<td><a href="04-Schematic/schematic/">04 — Electrical Schematic</a></td>
+<td>Electrical circuit design and connections</td>
+</tr>
+<tr>
+<td><a href="05-Power-Budget/Power-Budget/">05 — Power Budget</a></td>
+<td>Component current estimates and power calculations</td>
+</tr>
+<tr>
+<td><a href="06-PCB-Design/pcb-design/">06 — PCB Design</a></td>
+<td>PCB layout, manufacturing files, and hardware photographs</td>
+</tr>
+<tr>
+<td><a href="07-Microcontroller-Code/microcontroller-code/">07 — Microcontroller Code</a></td>
+<td>Final firmware, MCC configuration, and communication</td>
+</tr>
+<tr>
+<td><a href="08-Hardware-V2/hardware-v2/">08 — Hardware V2.0</a></td>
+<td>Proposed future hardware improvements</td>
+</tr>
+<tr>
+<td><a href="09-Resources/resources/">09 — Resources</a></td>
+<td>Downloadable engineering and project files</td>
+</tr>
+<tr>
+<td><a href="Appendix/">Appendix</a></td>
+<td>Supporting technical reference information</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="final-engineering-file-downloads">Final Engineering File Downloads</h2>
+<p>The following files provide the final engineering
+documentation and editable project resources.</p>
+<table>
+<thead>
+<tr>
+<th>Engineering File</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Final electrical schematic</td>
+<td><a href="04-Schematic/EGR304_JW_Microphone_Subsystem.pdf">PDF</a></td>
+</tr>
+<tr>
+<td>Final power budget workbook</td>
+<td><a href="05-Power-Budget/EGR304_JW_Power_Budget_FINAL.xlsx">XLSX</a></td>
+</tr>
+<tr>
+<td>Complete KiCad project</td>
+<td><a href="06-PCB-Design/EGR304_JW_Team203_KiCad.zip">ZIP</a></td>
+</tr>
+<tr>
+<td>Gerber manufacturing files</td>
+<td><a href="06-PCB-Design/EGR304_JW_Team203%20%282%29.zip">ZIP</a></td>
+</tr>
+<tr>
+<td>Top and bottom PCB layout</td>
+<td><a href="06-PCB-Design/Team203_PCB_top%20and%20bottom.pdf">PDF</a></td>
+</tr>
+<tr>
+<td>Final MPLAB X firmware project</td>
+<td><a href="07-Microcontroller-Code/EGR304_JW_Microphone_FINAL.zip">ZIP</a></td>
+</tr>
+</tbody>
+</table>
+<p>Additional supporting files, preliminary documentation,
+hardware photographs, and verification records are available
+on the <a href="09-Resources/resources/">Resources page</a>.</p>
+<hr />
 <h2 id="final-design-status">Final Design Status</h2>
 <p><strong>Current Phase: Completed Design and System Verification</strong></p>
 <p>The microphone subsystem successfully progressed through
 preliminary design, component selection, schematic
 development, PCB design, manufacturing, assembly,
 firmware implementation, and system integration.</p>
-<p>The following subsystem functions were successfully verified:</p>
-<ul>
-<li>Microphone detection and analog signal conditioning.</li>
-<li>ADC signal acquisition.</li>
-<li>DAC functionality.</li>
-<li>Pushbutton and LED operation.</li>
-<li>Peak-to-peak amplitude calculation.</li>
-<li>Relative sound level calculation.</li>
-<li>PuTTY diagnostic communication.</li>
-<li>UART communication with Stellan's subsystem.</li>
-<li>Team system integration and operation.</li>
-</ul>
 <p>The final subsystem successfully performed its intended
-function within the automated cat toy system.</p>
-<p>The remaining sections of this website document the
-completed engineering design, implementation, testing
-results, and opportunities for future hardware improvements.</p>
+sound detection and communication functions within the
+automated cat-toy system.</p>
+<p>The final manufactured PCB, firmware, electrical design
+files, power budget, and supporting engineering documentation
+are included throughout this website.</p>
+<p>The identified DAC connector limitation is documented
+throughout the final report and is addressed as a proposed
+Hardware V2.0 improvement.</p>
+<p>The development process provided practical experience in
+analog circuit design, embedded programming, PCB
+manufacturing, hardware troubleshooting, serial
+communication, and team system integration.</p>
+<p>The final engineering documentation provides a record
+of the completed microphone subsystem and a foundation
+for future hardware development.</p>
+<p><strong>Individual Hardware Verification: Complete</strong></p>
+<p><strong>Final Team Communication: Complete</strong></p>
+<p><strong>Hardware V2.0 Recommendations: Documented</strong></p>
+<hr />
+<p><strong>Joseph White</strong></p>
+<p><strong>Team 203 — Microphone Detection Subsystem</strong></p>
+<p><strong>EGR 304 — Embedded Systems Design</strong></p>
+<p><strong>Arizona State University | Fall 2026</strong></p>
 
 
 
 
 
 
+
+  
+  
 
 
 
