@@ -975,6 +975,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       References
@@ -1782,6 +1791,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#related-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Related Documentation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
       References
@@ -2256,7 +2274,9 @@ P=(9-5)(0.1)=0.4\text{ W}
 <p>The PIC18F57Q43 provides the ADC, DAC, UART, and GPIO peripherals required by the microphone subsystem.</p>
 <p>The ADC samples the conditioned microphone signal. The microcontroller processes 2,000 ADC samples to determine the peak-to-peak signal amplitude and converts the result into a sound level between 1 and 100.</p>
 <p>UART1 transmits the calculated sound level to the speaker subsystem. UART3 provides serial debugging through PuTTY.</p>
-<p>The DAC provides an analog output for hardware verification, while the GPIO pins support the pushbuttons, LEDs, and additional connector signals.</p>
+<p>The DAC is configured to reproduce the analog signal through RA2 for hardware verification. However, RA2 is not routed to J3 pin 1 on the manufactured PCB.</p>
+<p>The GPIO pins support the pushbuttons, LEDs, and additional connector signals.</p>
+<p>The final team communication uses UART1 and does not require the DAC output connection.</p>
 <hr />
 <h2 id="6-final-major-component-summary">6. Final Major Component Summary</h2>
 <p>The following table summarizes the major components selected for the final manufactured microphone subsystem.</p>
@@ -2405,6 +2425,8 @@ P=(9-5)(0.1)=0.4\text{ W}
 </tbody>
 </table>
 <p>The 12-bit ADC reading is converted to an 8-bit DAC value by shifting the ADC result four bits to the right.</p>
+<p>Although DAC1 is configured to output through RA2, the manufactured PCB does not contain an electrical connection between RA2 and J3 pin 1.</p>
+<p>The DAC configuration remains part of the final firmware, but the final team communication operates independently through UART1.</p>
 <h3 id="uart-configuration">UART Configuration</h3>
 <table>
 <thead>
@@ -2497,7 +2519,7 @@ P=(9-5)(0.1)=0.4\text{ W}
 <td>DAC1</td>
 <td>Output</td>
 <td>IO_RA2</td>
-<td>Analog output</td>
+<td>Configured analog output</td>
 </tr>
 <tr>
 <td>RC6</td>
@@ -2574,6 +2596,7 @@ P=(9-5)(0.1)=0.4\text{ W}
 </tbody>
 </table>
 <p>RA0 and RA2 are configured as analog pins. All UART and remaining GPIO pins are configured as digital signals.</p>
+<p>The package pin numbers in this table refer to the PIC18F57Q43 microcontroller package rather than the Curiosity Nano development board header numbering.</p>
 <h3 id="final-mcc-pin-configuration-screenshot">Final MCC Pin Configuration Screenshot</h3>
 <p>The following screenshot documents the final MCC pin configuration for the PIC18F57Q43 microphone subsystem.</p>
 <p><img alt="MCC Pin Configuration" src="../Screenshot%202026-12-07%20091418.png" /></p>
@@ -2581,13 +2604,15 @@ P=(9-5)(0.1)=0.4\text{ W}
 <hr />
 <h2 id="8-team-connector-configuration">8. Team Connector Configuration</h2>
 <p>The microphone subsystem includes an eight-pin connector, J3, for interfacing with other team subsystems.</p>
+<p>The following table distinguishes the intended connector signals from the electrical connections implemented on the manufactured PCB.</p>
 <table>
 <thead>
 <tr>
 <th>Connector Pin</th>
-<th>Signal</th>
-<th>PIC Connection</th>
+<th>Signal Label</th>
+<th>Intended PIC Connection</th>
 <th>Signal Type</th>
+<th>Manufactured PCB Connection</th>
 </tr>
 </thead>
 <tbody>
@@ -2596,52 +2621,62 @@ P=(9-5)(0.1)=0.4\text{ W}
 <td>DAC_OUT</td>
 <td>RA2</td>
 <td>Analog output</td>
+<td>Not connected to RA2</td>
 </tr>
 <tr>
 <td>2</td>
 <td>RA0_ADC</td>
 <td>RA0</td>
 <td>Analog signal</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>3</td>
 <td>UART_TX</td>
 <td>RC6</td>
 <td>Digital output</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>4</td>
 <td>UART_RX</td>
 <td>RC7</td>
 <td>Digital input</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>5</td>
 <td>INT_OUT</td>
 <td>RA1</td>
 <td>Digital output</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>6</td>
 <td>BTN</td>
 <td>RD1</td>
 <td>Digital input</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>7</td>
 <td>LED</td>
 <td>RD2</td>
 <td>Digital output</td>
+<td>Connected</td>
 </tr>
 <tr>
 <td>8</td>
 <td>GND</td>
 <td>Common ground</td>
 <td>Ground</td>
+<td>Connected</td>
 </tr>
 </tbody>
 </table>
-<p>All eight connector pins are electrically connected to their designated signals on the microphone subsystem.</p>
+<p>J3 pin 1 is labeled DAC_OUT in the electrical schematic. However, the corresponding RA2 connection was not implemented in the manufactured PCB.</p>
+<p>The remaining seven connector pins are connected to their designated signals according to the manufactured schematic.</p>
+<p>RA1 is initialized LOW in the final firmware and is not required for the final team communication.</p>
 <p>The final team communication uses UART1 to transmit the calculated sound level from the microphone subsystem to the speaker subsystem.</p>
 <p>The primary connections used during team integration were:</p>
 <ul>
@@ -2649,7 +2684,11 @@ P=(9-5)(0.1)=0.4\text{ W}
 <li>J3 Pin 8: Common ground.</li>
 </ul>
 <p>The UART communication was configured for 9600 baud, eight data bits, no parity, and one stop bit.</p>
+<p>The transmitted message consists of a single numerical byte representing a relative sound level between 1 and 100.</p>
 <p>Communication between the microphone subsystem and Stellan's speaker subsystem was successfully demonstrated during team integration.</p>
+<p>The missing DAC connection did not prevent successful team communication or the required microphone subsystem operation.</p>
+<p>Completing the RA2 connection to J3 pin 1 is documented as a proposed improvement for Hardware V2.0.</p>
+<p><a href="../../08-Hardware-V2/hardware-v2/">View Hardware V2.0 Recommendations</a></p>
 <hr />
 <h2 id="9-final-hardware-verification">9. Final Hardware Verification</h2>
 <p>The custom microphone subsystem PCB was manufactured, assembled, programmed, and tested.</p>
@@ -2657,7 +2696,7 @@ P=(9-5)(0.1)=0.4\text{ W}
 <ul>
 <li>Reads the amplified microphone signal using RA0.</li>
 <li>Converts the 12-bit ADC reading to an 8-bit DAC value.</li>
-<li>Reproduces the analog signal using DAC1.</li>
+<li>Updates the configured DAC1 peripheral.</li>
 <li>Collects 2,000 ADC samples.</li>
 <li>Determines the minimum and maximum ADC readings.</li>
 <li>Calculates the peak-to-peak microphone signal amplitude.</li>
@@ -2674,6 +2713,7 @@ A_{PP}=ADC_{MAX}-ADC_{MIN}
 \]</div>
 <p>The calculated amplitude is then converted into a sound level between 1 and 100 for communication with the speaker subsystem.</p>
 <p>This allows the team system to receive a simplified representation of the detected sound rather than continuously processing raw ADC samples.</p>
+<p>The calculated sound level represents relative microphone signal amplitude rather than a calibrated decibel measurement.</p>
 <h3 id="final-team-integration">Final Team Integration</h3>
 <p>The microphone subsystem was connected to Stellan's speaker subsystem during final team integration.</p>
 <p>The speaker subsystem receives information from both the microphone subsystem and Ramon's pressure-sensor subsystem.</p>
@@ -2688,6 +2728,19 @@ A_{PP}=ADC_{MAX}-ADC_{MIN}
 <p>The selected components provide the sound detection, analog signal conditioning, power regulation, digital processing, and UART communication required by the team's interactive cat-toy project.</p>
 <p>The manufactured subsystem successfully completed individual hardware verification and communication with the speaker subsystem during final team integration.</p>
 <p>The final component selections were retained because they supported the required subsystem functionality and were successfully implemented in the manufactured PCB.</p>
+<p>The DAC connector limitation is documented separately as a proposed Hardware V2.0 improvement and does not affect the successful UART-based team communication.</p>
+<hr />
+<h2 id="related-documentation">Related Documentation</h2>
+<ul>
+<li><a href="../../01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
+<li><a href="../../03-BOM/BOM/">Bill of Materials</a></li>
+<li><a href="../../04-Schematic/schematic/">Electrical Schematic</a></li>
+<li><a href="../../05-Power-Budget/Power-Budget/">Power Budget</a></li>
+<li><a href="../../06-PCB-Design/pcb-design/">PCB Design</a></li>
+<li><a href="../../07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
+<li><a href="../../08-Hardware-V2/hardware-v2/">Hardware V2.0</a></li>
+<li><a href="../../09-Resources/resources/">Resources</a></li>
+</ul>
 <hr />
 <h2 id="references">References</h2>
 <ol>
