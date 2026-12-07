@@ -411,7 +411,7 @@ The final microphone subsystem successfully performed the following operations:
 
 - Microphone signal acquisition.
 - Analog signal amplification and conditioning.
-- ADC sampling and DAC operation.
+- ADC sampling and DAC peripheral operation.
 - Collection of 2,000 ADC samples.
 - Peak-to-peak signal amplitude calculation.
 - Conversion of microphone amplitude into a sound level between 1 and 100.
@@ -419,6 +419,8 @@ The final microphone subsystem successfully performed the following operations:
 - UART3 debugging through PuTTY.
 - PCB pushbutton and red LED operation.
 - Onboard Curiosity Nano pushbutton and yellow LED operation.
+
+DAC1 remains configured for RA2 in the final firmware. However, RA2 is not electrically connected to J3 pin 1 on the manufactured PCB.
 
 The microphone subsystem successfully transmitted sound-level information to Stellan's speaker subsystem during final team integration.
 
@@ -432,27 +434,71 @@ Successful hardware operation verifies subsystem functionality but does not inde
 
 ---
 
+## Final Power Budget Spreadsheet
+
+The final Excel workbook documents the estimated power requirements of the manufactured microphone subsystem.
+
+The workbook retains the original instructor-provided power budget template and includes an additional worksheet containing detailed component current estimates and formula-driven calculations.
+
+### Workbook Contents
+
+| Worksheet | Description |
+|---|---|
+| Power Budget | Updated instructor-provided template containing component current requirements, regulated power rail, voltage regulator, external power supply, and battery-life information |
+| Final Calculations | Detailed component current estimates, safety margin, regulator power dissipation, efficiency, adapter current requirements, and power calculations |
+
+The final workbook includes the following updated calculations:
+
+- Total estimated component current of 155.5 mA.
+- A 25% current safety margin.
+- Margin-adjusted regulated current of 194.375 mA.
+- Rounded design current of 195 mA.
+- Regulator quiescent current allowance of 10 mA.
+- Estimated adapter current requirement of 204.375 mA.
+- Estimated regulated load power of 0.972 W.
+- Estimated DC input power of 1.839 W.
+- Estimated regulator power dissipation and efficiency.
+- Available external adapter current capacity.
+
+The final spreadsheet calculations correspond to the revised power budget documented on this page.
+
+### Final Excel Download
+
+**[Download the Final Microphone Subsystem Power Budget (.xlsx)](EGR304_JW_Power_Budget_FINAL.xlsx)**
+
+The final workbook supersedes the preliminary spreadsheet for evaluating the manufactured microphone subsystem.
+
+---
+
 ## Original Power Budget Spreadsheet Images
 
 The following images document the preliminary power budget developed during the external design review.
 
-The revised calculations presented above supersede the preliminary component current estimates.
+The revised calculations presented above and in the final Excel workbook supersede the preliminary component current estimates.
 
 ### Component Current Requirements and 5 V Rail
 
 ![Power Budget Sections A and B](PowerBudget_A_B.png)
 
+*Figure 1. Preliminary component current requirements and regulated power rail.*
+
 ### Voltage Regulators and External Supply
 
 ![Power Budget Sections C and D](PowerBudget_C_D.png)
+
+*Figure 2. Preliminary voltage regulator and external power supply evaluation.*
 
 ### External Power Supply, Battery Life, and Notes
 
 ![Power Budget Sections D and E](PowerBudget_D_E.png)
 
-## Excel Power Budget
+*Figure 3. Preliminary external power supply and battery-life documentation.*
 
-[Download the original preliminary microphone subsystem power budget](EGR304_JW_Power_Budget_PRELIMINARY.xlsx)
+### Preliminary Excel Download
+
+[Download the original preliminary microphone subsystem power budget (.xlsx)](EGR304_JW_Power_Budget_PRELIMINARY.xlsx)
+
+The preliminary workbook is retained to document the original design process and the progression from preliminary estimates to the final manufactured design.
 
 ---
 
@@ -480,9 +526,15 @@ Potential improvements for a future hardware revision include:
 - Evaluating higher-value reference voltage divider resistors while maintaining the required reference stability.
 - Evaluating battery operation if portability becomes a product requirement.
 
+These proposed improvements are discussed further on the Hardware V2.0 page.
+
+[Hardware V2.0 Recommendations](../08-Hardware-V2/hardware-v2.md)
+
 The final power budget supports the electrical design decisions made for the manufactured microphone subsystem while identifying opportunities for improved efficiency and future hardware development.
 
-**Status: Individual Hardware Verification Complete — Final Team Communication Complete — Power Budget Updated.**
+The completed Excel workbook provides the supporting calculations for the final power budget.
+
+**Status: Individual Hardware Verification Complete — Final Team Communication Complete — Final Power Budget Complete.**
 
 ---
 
@@ -494,3 +546,5 @@ The final power budget supports the electrical design decisions made for the man
 - [Electrical Schematic](../04-Schematic/schematic.md)
 - [PCB Design](../06-PCB-Design/pcb-design.md)
 - [Microcontroller Code](../07-Microcontroller-Code/microcontroller-code.md)
+- [Hardware V2.0](../08-Hardware-V2/hardware-v2.md)
+- [Resources](../09-Resources/resources.md)
