@@ -1072,6 +1072,57 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Power Budget Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-power-budget-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Power Budget Spreadsheet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-power-budget-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Power Budget Summary
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-power-budget-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preliminary Power Budget Spreadsheet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-power-budget-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preliminary Power Budget Images
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-budget-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Budget Documentation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1533,6 +1584,57 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Power Budget Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#final-power-budget-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Power Budget Spreadsheet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-power-budget-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Power Budget Summary
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-power-budget-spreadsheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preliminary Power Budget Spreadsheet
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preliminary-power-budget-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preliminary Power Budget Images
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-budget-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Budget Documentation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1769,7 +1871,7 @@
 <p><strong>EGR 304 | Team 203 | Joseph White</strong></p>
 <p><strong>Updated: December 7, 2026</strong></p>
 <h2 id="overview">Overview</h2>
-<p>This page provides a centralized location for the engineering documentation, electrical design files, manufacturing files, microcontroller firmware, and supporting resources developed for the microphone subsystem of the automated cat-toy project.</p>
+<p>This page provides a centralized location for the engineering documentation, electrical design files, manufacturing files, microcontroller firmware, power budget calculations, and supporting resources developed for the microphone subsystem of the automated cat-toy project.</p>
 <p>These resources document the design, manufacturing, assembly, programming, hardware verification, and final team integration of the microphone subsystem.</p>
 <hr />
 <h2 id="final-project-resources">Final Project Resources</h2>
@@ -1801,6 +1903,16 @@
 <td>PCB Layout</td>
 <td>PDF</td>
 <td>Top and bottom PCB copper layers</td>
+</tr>
+<tr>
+<td>Final Power Budget</td>
+<td>XLSX</td>
+<td>Final component current estimates and power calculations</td>
+</tr>
+<tr>
+<td>Preliminary Power Budget</td>
+<td>XLSX</td>
+<td>Original power budget and preliminary design estimates</td>
 </tr>
 <tr>
 <td>Final Microcontroller Project</td>
@@ -1893,9 +2005,116 @@
 <p><a href="../../04-Schematic/schematic/">View Electrical Schematic Documentation</a></p>
 <hr />
 <h2 id="4-power-budget-resources">4. Power Budget Resources</h2>
-<p>The power budget documents the estimated current requirements of the microphone subsystem, external power supply capacity, voltage regulator power dissipation, and design margin.</p>
+<p>The power budget documents the estimated current requirements of the microphone subsystem, external power supply capacity, voltage regulator power dissipation, efficiency, and design margin.</p>
 <p>The calculations are based on estimated component current requirements rather than measured total subsystem current.</p>
-<p><a href="../../05-Power-Budget/Power-Budget/">View Power Budget Documentation</a></p>
+<h3 id="final-power-budget-spreadsheet">Final Power Budget Spreadsheet</h3>
+<p>The final Excel workbook retains the instructor-provided power budget template and includes an additional worksheet containing detailed component current estimates and formula-driven calculations.</p>
+<table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Budget</td>
+<td>Updated instructor-provided power budget template</td>
+</tr>
+<tr>
+<td>Final Calculations</td>
+<td>Detailed current, power, efficiency, and regulator dissipation calculations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="final-power-budget-summary">Final Power Budget Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th style="text-align: right;">Estimated Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External input voltage</td>
+<td style="text-align: right;">9 V DC</td>
+</tr>
+<tr>
+<td>Regulated output voltage</td>
+<td style="text-align: right;">5 V DC</td>
+</tr>
+<tr>
+<td>Estimated component current</td>
+<td style="text-align: right;">155.5 mA</td>
+</tr>
+<tr>
+<td>Design margin</td>
+<td style="text-align: right;">25%</td>
+</tr>
+<tr>
+<td>Margin-adjusted load current</td>
+<td style="text-align: right;">194.375 mA</td>
+</tr>
+<tr>
+<td>Rounded design current</td>
+<td style="text-align: right;">195 mA</td>
+</tr>
+<tr>
+<td>Estimated adapter current</td>
+<td style="text-align: right;">204.375 mA</td>
+</tr>
+<tr>
+<td>Estimated regulated load power</td>
+<td style="text-align: right;">0.972 W</td>
+</tr>
+<tr>
+<td>Estimated DC input power</td>
+<td style="text-align: right;">1.839 W</td>
+</tr>
+<tr>
+<td>Estimated regulator dissipation, excluding quiescent current</td>
+<td style="text-align: right;">0.778 W</td>
+</tr>
+<tr>
+<td>Estimated regulator dissipation, including current allowance</td>
+<td style="text-align: right;">0.868 W</td>
+</tr>
+<tr>
+<td>Ideal regulator efficiency</td>
+<td style="text-align: right;">55.6%</td>
+</tr>
+<tr>
+<td>Estimated efficiency including current allowance</td>
+<td style="text-align: right;">52.8%</td>
+</tr>
+<tr>
+<td>External adapter rated current</td>
+<td style="text-align: right;">3 A</td>
+</tr>
+<tr>
+<td>Input fuse rating</td>
+<td style="text-align: right;">1 A</td>
+</tr>
+<tr>
+<td>Battery life</td>
+<td style="text-align: right;">Not applicable</td>
+</tr>
+</tbody>
+</table>
+<p>The final workbook supersedes the preliminary power budget for evaluating the manufactured microphone subsystem.</p>
+<p><strong><a href="../../05-Power-Budget/EGR304_JW_Power_Budget_FINAL.xlsx">Download Final Microphone Subsystem Power Budget (XLSX)</a></strong></p>
+<h3 id="preliminary-power-budget-spreadsheet">Preliminary Power Budget Spreadsheet</h3>
+<p>The original preliminary workbook is retained to document the initial design estimates and progression toward the final manufactured subsystem.</p>
+<p><a href="../../05-Power-Budget/EGR304_JW_Power_Budget_PRELIMINARY.xlsx">Download Original Preliminary Power Budget (XLSX)</a></p>
+<h3 id="preliminary-power-budget-images">Preliminary Power Budget Images</h3>
+<ul>
+<li><a href="../../05-Power-Budget/PowerBudget_A_B.png">Component Current Requirements and 5 V Rail</a></li>
+<li><a href="../../05-Power-Budget/PowerBudget_C_D.png">Voltage Regulators and External Supply</a></li>
+<li><a href="../../05-Power-Budget/PowerBudget_D_E.png">External Power Supply, Battery Life, and Notes</a></li>
+</ul>
+<h3 id="power-budget-documentation">Power Budget Documentation</h3>
+<p><a href="../../05-Power-Budget/Power-Budget/">View Final Power Budget Documentation</a></p>
 <hr />
 <h2 id="5-pcb-design-resources">5. PCB Design Resources</h2>
 <p>The microphone subsystem PCB was designed using KiCad and manufactured as a two-layer FR-4 board.</p>
@@ -1935,6 +2154,7 @@
 <h3 id="design-verification">Design Verification</h3>
 <p><a href="../../06-PCB-Design/Screenshot%202026-12-07%20104011.png">View Final KiCad Design Rules Check</a></p>
 <p>The final Design Rules Check reported zero errors, zero design rule violations, zero unconnected items, and four schematic parity warnings.</p>
+<p>Five design rule tests were ignored in the reported DRC configuration.</p>
 <p><a href="../../06-PCB-Design/pcb-design/">View PCB Design Documentation</a></p>
 <hr />
 <h2 id="6-manufactured-hardware-photographs">6. Manufactured Hardware Photographs</h2>
@@ -1979,6 +2199,8 @@
 <li>PCB pushbutton and red LED functionality.</li>
 <li>Curiosity Nano pushbutton and yellow LED functionality.</li>
 </ul>
+<p>DAC1 remains configured for RA2 in the final firmware. However, RA2 is not electrically connected to J3 pin 1 on the manufactured PCB.</p>
+<p>The missing DAC connector connection does not affect the required UART1 communication with the speaker subsystem.</p>
 <p><a href="../../07-Microcontroller-Code/EGR304_JW_Microphone_FINAL.zip">Download Final Microphone Subsystem MPLAB X Project (ZIP)</a></p>
 <h3 id="original-hardware-verification-project">Original Hardware Verification Project</h3>
 <p>The original firmware is retained for reference and documents the earlier individual hardware verification stage.</p>
@@ -2050,6 +2272,10 @@
 <td>GitHub Pages</td>
 <td>Engineering documentation website</td>
 </tr>
+<tr>
+<td>Microsoft Excel</td>
+<td>Power budget documentation and calculations</td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -2073,6 +2299,18 @@
 <tr>
 <td>Bill of Materials</td>
 <td>Complete</td>
+</tr>
+<tr>
+<td>Final Power Budget</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Final Power Budget Excel Workbook</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td>Preliminary Power Budget Documentation</td>
+<td>Archived</td>
 </tr>
 <tr>
 <td>KiCad Project</td>
@@ -2115,8 +2353,10 @@
 <hr />
 <h2 id="conclusion">Conclusion</h2>
 <p>The resources provided on this page document the development of the microphone subsystem from preliminary design through manufacturing, assembly, firmware development, hardware verification, and final team integration.</p>
-<p>The electrical design files, manufacturing files, and final MPLAB X project provide the engineering resources necessary to review and continue development of the microphone subsystem.</p>
-<p>The original hardware verification firmware is retained separately from the final team integration firmware to document the development process.</p>
+<p>The electrical design files, manufacturing files, final power budget workbook, and final MPLAB X project provide the engineering resources necessary to review and continue development of the microphone subsystem.</p>
+<p>The original preliminary power budget and hardware verification firmware are retained separately from the final project files to document the development process.</p>
+<p>The final power budget calculations represent engineering estimates rather than measured operating current, regulator temperature, or power supply efficiency.</p>
+<p>The manufactured microphone subsystem successfully completed individual hardware verification and UART communication with the speaker subsystem during final team integration.</p>
 <hr />
 <h2 id="related-documentation">Related Documentation</h2>
 <ul>
