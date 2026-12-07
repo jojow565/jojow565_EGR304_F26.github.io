@@ -933,56 +933,135 @@
 
 
 <h1 id="egr-304-embedded-systems-design">EGR 304 — Embedded Systems Design</h1>
-<p><center></p>
 <h1 id="joseph-white-individual-engineering-datasheet">Joseph White — Individual Engineering Datasheet</h1>
 <h3 id="microphone-detection-subsystem">Microphone Detection Subsystem</h3>
 <p><strong>Team 203 | Fall 2026</strong></p>
-<p><strong>External Design Review — October 26, 2026</strong></p>
-<p></center></p>
+<p><strong>Final Design Report</strong></p>
+<hr />
 <h2 id="introduction">Introduction</h2>
-<p>This individual engineering datasheet documents my design and development work for EGR 304 — Embedded Systems Design at Arizona State University.</p>
-<p>My assigned subsystem focuses on detecting and conditioning an audio signal from a microphone so that it can be processed by a PIC18F57Q43 microcontroller.</p>
-<p>This website serves as a living engineering document containing the design decisions, component selections, electrical schematics, power calculations, and supporting documentation for the subsystem.</p>
+<p>This individual engineering datasheet documents my design,
+development, manufacturing, and testing work for EGR 304 —
+Embedded Systems Design at Arizona State University.</p>
+<p>My assigned subsystem detects and conditions acoustic signals
+using a microphone and analog circuitry. The conditioned signal
+is processed by a PIC18F57Q43 microcontroller and transmitted
+to another subsystem for team system operation.</p>
+<p>This website serves as the final engineering documentation
+for my subsystem, including design decisions, component
+selections, electrical schematics, PCB development, power
+calculations, firmware, and system verification.</p>
 <h2 id="project-overview">Project Overview</h2>
-<p>The microphone detection subsystem is designed to receive an acoustic signal, condition the signal using analog circuitry, and provide a suitable electrical signal to the microcontroller for processing.</p>
-<p>The proposed design includes:</p>
+<p>The microphone detection subsystem was developed as part of
+Team 203's automated cat toy project. The purpose of the
+subsystem is to detect sound, determine its relative amplitude,
+and communicate that information to the receiving subsystem.</p>
+<p>The final subsystem includes:</p>
 <ul>
 <li>A microphone for converting sound into an electrical signal.</li>
-<li>An MCP6004 operational amplifier for analog signal conditioning.</li>
+<li>An MCP6004 operational amplifier for signal amplification
+  and conditioning.</li>
 <li>Resistors and capacitors for signal filtering and biasing.</li>
-<li>A PIC18F57Q43 Curiosity Nano development board for signal processing.</li>
+<li>A PIC18F57Q43 Curiosity Nano for signal processing.</li>
 <li>An LM7805 voltage regulator providing a regulated 5 V supply.</li>
-<li>An external 9–12 V DC power source.</li>
+<li>A 10 kΩ potentiometer for adjusting the analog circuit.</li>
+<li>A custom two-layer printed circuit board (PCB).</li>
+<li>UART communication for transmitting microphone data.</li>
+<li>Pushbuttons and LEDs for hardware testing and debugging.</li>
 </ul>
-<p>The design is currently in the preliminary development stage. Final component specifications and operating limits will be confirmed through datasheet verification and testing.</p>
 <h2 id="my-individual-contribution">My Individual Contribution</h2>
-<p>My responsibilities for the microphone detection subsystem include:</p>
+<p>My responsibilities for the microphone subsystem included:</p>
 <ul>
-<li>Developing and documenting the subsystem block diagram.</li>
-<li>Researching and evaluating electrical components.</li>
+<li>Developing the individual subsystem block diagram.</li>
+<li>Researching and selecting electrical components.</li>
 <li>Preparing the bill of materials (BOM).</li>
-<li>Designing the electrical schematic.</li>
-<li>Developing the preliminary subsystem power budget.</li>
-<li>Evaluating component compatibility, power requirements, and design constraints.</li>
-<li>Maintaining engineering documentation for design reviews.</li>
+<li>Designing the electrical schematic using KiCad.</li>
+<li>Developing the subsystem power budget.</li>
+<li>Designing and preparing the PCB for manufacturing.</li>
+<li>Performing design rule checks and manufacturing verification.</li>
+<li>Soldering and testing the manufactured PCB.</li>
+<li>Developing microcontroller firmware using MPLAB X and MCC.</li>
+<li>Implementing ADC, DAC, and UART functionality.</li>
+<li>Verifying microphone operation using PuTTY.</li>
+<li>Establishing UART communication with Stellan's subsystem.</li>
+<li>Participating in team system integration and verification.</li>
+<li>Maintaining engineering documentation throughout the semester.</li>
 </ul>
 <h2 id="system-operation">System Operation</h2>
-<p>The intended signal path is:</p>
-<p><strong>Acoustic Input → Microphone → Analog Signal Conditioning → PIC18F57Q43 Microcontroller</strong></p>
-<p>The microphone produces an electrical signal corresponding to the incoming sound. The analog conditioning circuit amplifies and filters the signal before it reaches the microcontroller.</p>
-<p>The microcontroller can then sample the conditioned signal using its analog-to-digital converter (ADC).</p>
+<p>The final signal path is:</p>
+<p><strong>Acoustic Input → Microphone → Analog Signal Conditioning →
+ADC → Digital Signal Processing → UART → Receiving Subsystem</strong></p>
+<p>The microphone produces an electrical signal corresponding
+to incoming sound. The MCP6004 operational amplifier circuit
+conditions the signal before it reaches the microcontroller.</p>
+<p>The PIC18F57Q43 converts the conditioned analog signal into
+a 12-bit digital value using its analog-to-digital converter
+(ADC).</p>
+<p>The firmware collects 2000 samples and calculates the
+peak-to-peak amplitude by subtracting the minimum ADC
+reading from the maximum ADC reading.</p>
+<p>The calculated amplitude is converted into a relative sound
+level ranging from 1 to 100. This value represents the
+relative intensity of the detected sound rather than a
+calibrated sound pressure level in decibels.</p>
+<p>UART1 transmits the calculated sound level to Stellan's
+subsystem at 9600 baud. UART3 is used to display diagnostic
+information in PuTTY, allowing the microphone readings and
+calculated sound levels to be monitored during testing.</p>
+<p>The digital-to-analog converter (DAC) provides an analog
+output for signal testing.</p>
+<h2 id="system-integration-and-verification">System Integration and Verification</h2>
+<p>The microphone subsystem was tested individually before
+being connected to the other team subsystems.</p>
+<p>PuTTY was used to monitor ADC readings, DAC values,
+minimum and maximum ADC readings, peak-to-peak amplitude,
+and calculated sound levels.</p>
+<p>Testing demonstrated that the calculated sound level
+increased in response to louder acoustic inputs and
+decreased when the surrounding environment became quieter.</p>
+<p>UART communication was successfully established between
+the microphone subsystem and Stellan's subsystem using
+a baud rate of 9600.</p>
+<p>The receiving subsystem successfully received the
+numerical sound level transmitted by the microphone
+subsystem.</p>
+<p>The completed microphone subsystem was successfully
+integrated and tested as part of Team 203's automated
+cat toy system.</p>
 <h2 id="project-documentation">Project Documentation</h2>
-<p>The following sections contain the supporting engineering documentation:</p>
+<p>The following sections contain the supporting engineering
+documentation for the final subsystem design:</p>
 <ul>
 <li><a href="01-Block-Diagram/Block-Diagram/">Block Diagram</a></li>
 <li><a href="02-Component-Selection/Component-Selection/">Component Selection</a></li>
 <li><a href="03-BOM/BOM/">Bill of Materials</a></li>
-<li><a href="04-Schematic/Schematic.md">Schematic</a></li>
+<li><a href="04-Schematic/schematic/">Schematic Design</a></li>
 <li><a href="05-Power-Budget/Power-Budget/">Power Budget</a></li>
+<li><a href="06-PCB-Design/pcb-design/">PCB Design</a></li>
+<li><a href="07-Microcontroller-Code/microcontroller-code/">Microcontroller Code</a></li>
 </ul>
-<h2 id="design-status">Design Status</h2>
-<p><strong>Current Phase:</strong> Preliminary Design / External Design Review</p>
-<p>The subsystem architecture, component selections, schematic, and power budget are being developed and evaluated. Component specifications, power consumption, and system operation will be verified before final design approval.</p>
+<h2 id="final-design-status">Final Design Status</h2>
+<p><strong>Current Phase: Completed Design and System Verification</strong></p>
+<p>The microphone subsystem successfully progressed through
+preliminary design, component selection, schematic
+development, PCB design, manufacturing, assembly,
+firmware implementation, and system integration.</p>
+<p>The following subsystem functions were successfully verified:</p>
+<ul>
+<li>Microphone detection and analog signal conditioning.</li>
+<li>ADC signal acquisition.</li>
+<li>DAC functionality.</li>
+<li>Pushbutton and LED operation.</li>
+<li>Peak-to-peak amplitude calculation.</li>
+<li>Relative sound level calculation.</li>
+<li>PuTTY diagnostic communication.</li>
+<li>UART communication with Stellan's subsystem.</li>
+<li>Team system integration and operation.</li>
+</ul>
+<p>The final subsystem successfully performed its intended
+function within the automated cat toy system.</p>
+<p>The remaining sections of this website document the
+completed engineering design, implementation, testing
+results, and opportunities for future hardware improvements.</p>
 
 
 
